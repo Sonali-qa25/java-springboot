@@ -1,0 +1,195 @@
+[
+  {
+    "description": "Get product details with valid product ID",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {
+      "productId": 10
+    },
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "id": 10,
+      "name": "apple",
+      "description": "Fresh red apple",
+      "price": 20
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Get non-existent product ID",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {
+      "productId": 999999
+    },
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "description": "Product not found"
+    },
+    "expected_status_code": 404
+  },
+  {
+    "description": "Get product with invalid format for productId (string instead of integer)",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {
+      "productId": "abc"
+    },
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "error": "Invalid product ID format"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Get product with negative product ID",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {
+      "productId": -10
+    },
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "description": "Product not found"
+    },
+    "expected_status_code": 404
+  },
+  {
+    "description": "Get product with zero as product ID",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {
+      "productId": 0
+    },
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "description": "Product not found"
+    },
+    "expected_status_code": 404
+  },
+  {
+    "description": "Get product with extremely large product ID",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {
+      "productId": 9223372036854775807
+    },
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "description": "Product not found"
+    },
+    "expected_status_code": 404
+  },
+  {
+    "description": "Get product with XML response format",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/xml"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {
+      "productId": 10
+    },
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": "<product><id>10</id><name>apple</name><description>Fresh red apple</description><price>20</price></product>",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Get product with missing Accept header",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {
+      "productId": 10
+    },
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "id": 10,
+      "name": "apple",
+      "description": "Fresh red apple",
+      "price": 20
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Get product ID exceeding int64 maximum value",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {
+      "productId": 9223372036854775808
+    },
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "error": "Invalid product ID format"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Get product with decimal productId",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {
+      "productId": 10.5
+    },
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "error": "Invalid product ID format"
+    },
+    "expected_status_code": 400
+  }
+]

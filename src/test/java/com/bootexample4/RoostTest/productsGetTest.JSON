@@ -1,0 +1,297 @@
+[
+  {
+    "description": "Test successful retrieval of all products",
+    "request_header": {
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "id": 1,
+        "name": "Product 1",
+        "description": "Description of product 1",
+        "price": 999
+      },
+      {
+        "id": 2,
+        "name": "Product 2",
+        "description": "Description of product 2",
+        "price": 1299
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test empty product list response",
+    "request_header": {
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test with specific Accept header for JSON response",
+    "request_header": {
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "id": 1,
+        "name": "Sample Product",
+        "description": "Product description",
+        "price": 1099
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test with unsupported Accept header (XML)",
+    "request_header": {
+      "Accept": "application/xml"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "id": 1,
+        "name": "Sample Product",
+        "description": "Product description",
+        "price": 1099
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test with response time validation (performance test)",
+    "request_header": {
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "id": 1,
+        "name": "Product 1",
+        "description": "Description of product 1",
+        "price": 999
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test response structure validation with all required fields",
+    "request_header": {
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "id": 1,
+        "name": "Required Product Name",
+        "description": "Optional description",
+        "price": 2999
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test response structure validation with only required fields",
+    "request_header": {
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "name": "Minimal Product"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test with extremely large product list (boundary test)",
+    "request_header": {
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": "Array with 1000 product objects",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test data type validation for product fields",
+    "request_header": {
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "id": 1,
+        "name": "Data Type Test Product",
+        "description": "Testing data types",
+        "price": 1099
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test with pagination query parameters",
+    "request_header": {
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "page": "1",
+      "size": "10"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "id": 1,
+        "name": "Product 1",
+        "description": "Description of product 1",
+        "price": 999
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test with invalid pagination query parameters",
+    "request_header": {
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "page": "-1",
+      "size": "invalid"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "id": 1,
+        "name": "Product 1",
+        "description": "Description of product 1",
+        "price": 999
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test with sorting query parameters",
+    "request_header": {
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "sort": "price",
+      "direction": "asc"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "id": 1,
+        "name": "Low Price Product",
+        "description": "Cheapest product",
+        "price": 599
+      },
+      {
+        "id": 2,
+        "name": "Medium Price Product",
+        "description": "Medium range product",
+        "price": 1599
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test with filtering query parameters",
+    "request_header": {
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "name": "Test"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "id": 1,
+        "name": "Test Product",
+        "description": "Description of test product",
+        "price": 899
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test with caching headers",
+    "request_header": {
+      "Accept": "application/json",
+      "If-None-Match": "\"abc123\""
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json",
+      "ETag": "\"abc123\""
+    },
+    "response_body": [],
+    "expected_status_code": 304
+  }
+]
