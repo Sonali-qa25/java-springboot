@@ -1,0 +1,259 @@
+[
+  {
+    "description": "Test fetching MIS data with default parameters",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "EXPECTED METEOROLOGICAL INFORMATION STATEMENT TEXT DATA",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test fetching MIS data for specific CWSU location (Kansas City)",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "loc": "zkc"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "EXPECTED KANSAS CITY CWSU METEOROLOGICAL INFORMATION TEXT DATA",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test fetching MIS data with JSON format parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "EXPECTED METEOROLOGICAL INFORMATION TEXT DATA",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test fetching MIS data with explicit text format",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "text"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "EXPECTED METEOROLOGICAL INFORMATION TEXT DATA",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test fetching MIS data for specific location with explicit format",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "loc": "zkc",
+      "format": "text"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "EXPECTED KANSAS CITY CWSU METEOROLOGICAL INFORMATION TEXT DATA",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test fetching MIS data with empty location parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "loc": ""
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "EXPECTED COMPLETE METEOROLOGICAL INFORMATION TEXT DATA",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test fetching MIS data with invalid format value",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "xml"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid format parameter. Allowed values are: json, text"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test fetching MIS data with invalid CWSU location",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "loc": "invalid123"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid location parameter"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test fetching MIS data with special characters in location parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "loc": "zk%20c"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid location format"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test fetching MIS data with both format and location in uppercase",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "loc": "ZKC",
+      "format": "TEXT"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "EXPECTED KANSAS CITY CWSU METEOROLOGICAL INFORMATION TEXT DATA",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test fetching MIS data with unexpected additional query parameters",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "loc": "zkc",
+      "unknown": "value"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "EXPECTED KANSAS CITY CWSU METEOROLOGICAL INFORMATION TEXT DATA",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test fetching MIS data with very long location parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "loc": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid location parameter length"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test fetching MIS data with location and format parameters swapped",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "zkc",
+      "loc": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid format parameter. Allowed values are: json, text"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test fetching MIS data with null location value",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "loc": null
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "EXPECTED COMPLETE METEOROLOGICAL INFORMATION TEXT DATA",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test fetching MIS data with duplicate format parameters",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": ["json", "text"]
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "EXPECTED METEOROLOGICAL INFORMATION TEXT DATA",
+    "expected_status_code": 200
+  }
+]

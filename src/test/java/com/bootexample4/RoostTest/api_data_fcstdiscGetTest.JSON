@@ -1,0 +1,295 @@
+[
+  {
+    "description": "Test API with no parameters to get all forecast discussions",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Expected forecast discussions from the past six hours",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test API with valid CWA parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "cwa": "keax"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Expected forecast discussions for Kansas City area",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test API with valid type parameter for aviation discussion",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "type": "afd"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Expected aviation forecast discussions",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test API with valid type parameter for full discussion",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "type": "af"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Expected full forecast discussions",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test API with both valid CWA and type parameters",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "cwa": "keax",
+      "type": "afd"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Expected aviation forecast discussions for Kansas City area",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test API with empty CWA parameter value",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "cwa": ""
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid or empty CWA parameter provided"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API with invalid CWA parameter value",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "cwa": "invalid123"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid CWA parameter: invalid123"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API with invalid type parameter not in enum",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "type": "invalid"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid type parameter: must be one of [afd, af]"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API with case-different but valid type parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "type": "AFD"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Expected aviation forecast discussions (if case-insensitive) or error (if case-sensitive)",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test API with case-different CWA parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "cwa": "KEAX"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Expected forecast discussions for Kansas City area (if case-insensitive) or error (if case-sensitive)",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test API with special characters in CWA parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "cwa": "ke@x<>"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid character(s) in CWA parameter"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API with excessively long CWA parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "cwa": "keaxkeaxkeaxkeaxkeaxkeaxkeaxkeaxkeaxkeaxkeaxkeaxkeaxkeaxkeaxkeaxkeaxkeaxkeaxkeaxkeaxkeaxkeaxkeaxkeaxkeaxkeaxkeaxkeaxkeaxkeax"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "CWA parameter exceeds maximum allowed length"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API with numeric CWA parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "cwa": "12345"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid CWA parameter format"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API with duplicate type parameters",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "type": ["afd", "af"]
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Duplicate query parameters are not allowed"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API with unrecognized parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "type": "afd",
+      "unknown": "value"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Expected aviation forecast discussions (if unknown parameter ignored)",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test API using XML content type in request",
+    "request_header": {
+      "Content-Type": "application/xml",
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "cwa": "keax"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Expected forecast discussions for Kansas City area",
+    "expected_status_code": 200
+  }
+]

@@ -1,0 +1,702 @@
+[
+  {
+    "description": "Test retrieval of international SIGMET data with default format",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "WSXX01 XXXX 200000\nSIGMET A1 VALID 200000/200400 XXXX-\nFIR WAAF SIGMET 1 VALID 200000/200400 WAAF-\nXXXX FIR EMBD TS OBS N OF S0930 TOP FL390 MOV E 20KT NC",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieval of international SIGMET data in JSON format",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "WSXX01",
+        "firId": "WAAF",
+        "firName": "Jakarta FIR",
+        "receiptTime": "2023-12-20T00:00:00Z",
+        "validTimeFrom": 1703030400,
+        "validTimeTo": 1703044800,
+        "seriesId": "A1",
+        "hazard": "TURB",
+        "qualifier": "SEV",
+        "base": 25000,
+        "top": 35000,
+        "geom": "AREA",
+        "coords": [
+          {
+            "lat": -6.9,
+            "lon": 107.6
+          }
+        ],
+        "dir": "E",
+        "spd": 20,
+        "chng": "NC"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieval of international SIGMET data in GeoJSON format",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/geo+json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "geojson"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/geo+json"
+    },
+    "response_body": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {
+            "icaoId": "WSXX01",
+            "firId": "WAAF",
+            "firName": "Jakarta FIR",
+            "receiptTime": "2023-12-20T00:00:00Z",
+            "validTimeFrom": 1703030400,
+            "validTimeTo": 1703044800,
+            "seriesId": "A1",
+            "hazard": "TURB",
+            "qualifier": "SEV",
+            "base": 25000,
+            "top": 35000,
+            "dir": "E",
+            "spd": 20,
+            "chng": "NC"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[[107.6, -6.9], [108.2, -6.9], [108.2, -7.5], [107.6, -7.5], [107.6, -6.9]]]
+          }
+        }
+      ]
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieval of international SIGMET data in XML format",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/xml"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "xml"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<sigmets>\n  <sigmet>\n    <icaoId>WSXX01</icaoId>\n    <firId>WAAF</firId>\n    <firName>Jakarta FIR</firName>\n    <receiptTime>2023-12-20T00:00:00Z</receiptTime>\n    <validTimeFrom>1703030400</validTimeFrom>\n    <validTimeTo>1703044800</validTimeTo>\n    <seriesId>A1</seriesId>\n    <hazard>TURB</hazard>\n    <qualifier>SEV</qualifier>\n    <base>25000</base>\n    <top>35000</top>\n    <geom>AREA</geom>\n    <coords>\n      <point>\n        <lat>-6.9</lat>\n        <lon>107.6</lon>\n      </point>\n    </coords>\n    <dir>E</dir>\n    <spd>20</spd>\n    <chng>NC</chng>\n  </sigmet>\n</sigmets>",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieval of international SIGMET data in IWXXM format",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/xml"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "iwxxm"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<iwxxm:SIGMET gml:id=\"uuid.a1e67429-d3d3-4c9b-94ca-5f1e1e5aeab0\" xmlns:iwxxm=\"http://icao.int/iwxxm/3.0\" xmlns:gml=\"http://www.opengis.net/gml/3.2\">\n  <iwxxm:issueTime>\n    <gml:TimeInstant gml:id=\"uuid.a2e67429-d3d3-4c9b-94ca-5f1e1e5aeab0\">\n      <gml:timePosition>2023-12-20T00:00:00Z</gml:timePosition>\n    </gml:TimeInstant>\n  </iwxxm:issueTime>\n  <iwxxm:issuingAirTrafficServicesUnit>\n    <iwxxm:Unit>\n      <iwxxm:designator>WAAF</iwxxm:designator>\n      <iwxxm:name>Jakarta FIR</iwxxm:name>\n    </iwxxm:Unit>\n  </iwxxm:issuingAirTrafficServicesUnit>\n  <iwxxm:validPeriod>\n    <gml:TimePeriod gml:id=\"uuid.a3e67429-d3d3-4c9b-94ca-5f1e1e5aeab0\">\n      <gml:beginPosition>2023-12-20T00:00:00Z</gml:beginPosition>\n      <gml:endPosition>2023-12-20T04:00:00Z</gml:endPosition>\n    </gml:TimePeriod>\n  </iwxxm:validPeriod>\n  <iwxxm:phenomenon xlink:href=\"http://codes.wmo.int/49-2/SigWxPhenomena/TURB_SEV\"/>\n  <iwxxm:analysis>\n    <iwxxm:SIGMETEvolvingConditionAnalysis gml:id=\"uuid.a4e67429-d3d3-4c9b-94ca-5f1e1e5aeab0\">\n      <iwxxm:geometry>\n        <iwxxm:AirspaceVolume>\n          <iwxxm:upperLimit uom=\"FL\">350</iwxxm:upperLimit>\n          <iwxxm:lowerLimit uom=\"FL\">250</iwxxm:lowerLimit>\n          <iwxxm:horizontalProjection>\n            <gml:Polygon gml:id=\"uuid.a5e67429-d3d3-4c9b-94ca-5f1e1e5aeab0\">\n              <gml:exterior>\n                <gml:LinearRing>\n                  <gml:posList>-6.9 107.6 -6.9 108.2 -7.5 108.2 -7.5 107.6 -6.9 107.6</gml:posList>\n                </gml:LinearRing>\n              </gml:exterior>\n            </gml:Polygon>\n          </iwxxm:horizontalProjection>\n        </iwxxm:AirspaceVolume>\n      </iwxxm:geometry>\n      <iwxxm:directionOfMotion uom=\"deg\">90</iwxxm:directionOfMotion>\n      <iwxxm:speedOfMotion uom=\"[kn_i]\">20</iwxxm:speedOfMotion>\n      <iwxxm:intensityChange>NO_CHANGE</iwxxm:intensityChange>\n    </iwxxm:SIGMETEvolvingConditionAnalysis>\n  </iwxxm:analysis>\n</iwxxm:SIGMET>",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test filtering SIGMET data for turbulence hazards only",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json",
+      "hazard": "turb"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "WSXX01",
+        "firId": "WAAF",
+        "firName": "Jakarta FIR",
+        "receiptTime": "2023-12-20T00:00:00Z",
+        "validTimeFrom": 1703030400,
+        "validTimeTo": 1703044800,
+        "seriesId": "A1",
+        "hazard": "TURB",
+        "qualifier": "SEV",
+        "base": 25000,
+        "top": 35000,
+        "geom": "AREA",
+        "coords": [
+          {
+            "lat": -6.9,
+            "lon": 107.6
+          }
+        ],
+        "dir": "E",
+        "spd": 20,
+        "chng": "NC"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test filtering SIGMET data for icing hazards only",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json",
+      "hazard": "ice"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "WSXX02",
+        "firId": "WAAF",
+        "firName": "Jakarta FIR",
+        "receiptTime": "2023-12-20T01:00:00Z",
+        "validTimeFrom": 1703034000,
+        "validTimeTo": 1703048400,
+        "seriesId": "A2",
+        "hazard": "ICE",
+        "qualifier": "SEV",
+        "base": 20000,
+        "top": 30000,
+        "geom": "AREA",
+        "coords": [
+          {
+            "lat": -6.2,
+            "lon": 106.8
+          }
+        ],
+        "dir": "W",
+        "spd": 15,
+        "chng": "NC"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test filtering SIGMET data for a specific flight level",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json",
+      "level": "35000"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "WSXX01",
+        "firId": "WAAF",
+        "firName": "Jakarta FIR",
+        "receiptTime": "2023-12-20T00:00:00Z",
+        "validTimeFrom": 1703030400,
+        "validTimeTo": 1703044800,
+        "seriesId": "A1",
+        "hazard": "TURB",
+        "qualifier": "SEV",
+        "base": 25000,
+        "top": 35000,
+        "geom": "AREA",
+        "coords": [
+          {
+            "lat": -6.9,
+            "lon": 107.6
+          }
+        ],
+        "dir": "E",
+        "spd": 20,
+        "chng": "NC"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test filtering SIGMET data for a specific date using datetime string format",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json",
+      "date": "20231220_0000"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "WSXX01",
+        "firId": "WAAF",
+        "firName": "Jakarta FIR",
+        "receiptTime": "2023-12-20T00:00:00Z",
+        "validTimeFrom": 1703030400,
+        "validTimeTo": 1703044800,
+        "seriesId": "A1",
+        "hazard": "TURB",
+        "qualifier": "SEV",
+        "base": 25000,
+        "top": 35000,
+        "geom": "AREA",
+        "coords": [
+          {
+            "lat": -6.9,
+            "lon": 107.6
+          }
+        ],
+        "dir": "E",
+        "spd": 20,
+        "chng": "NC"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test filtering SIGMET data for a specific date using ISO 8601 format",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json",
+      "date": "2023-12-20T00:00:00Z"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "WSXX01",
+        "firId": "WAAF",
+        "firName": "Jakarta FIR",
+        "receiptTime": "2023-12-20T00:00:00Z",
+        "validTimeFrom": 1703030400,
+        "validTimeTo": 1703044800,
+        "seriesId": "A1",
+        "hazard": "TURB",
+        "qualifier": "SEV",
+        "base": 25000,
+        "top": 35000,
+        "geom": "AREA",
+        "coords": [
+          {
+            "lat": -6.9,
+            "lon": 107.6
+          }
+        ],
+        "dir": "E",
+        "spd": 20,
+        "chng": "NC"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test combining multiple query parameters for specific filtering",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json",
+      "hazard": "turb",
+      "level": "40000"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "WSXX03",
+        "firId": "WAAF",
+        "firName": "Jakarta FIR",
+        "receiptTime": "2023-12-20T02:00:00Z",
+        "validTimeFrom": 1703037600,
+        "validTimeTo": 1703052000,
+        "seriesId": "A3",
+        "hazard": "TURB",
+        "qualifier": "MOD",
+        "base": 38000,
+        "top": 42000,
+        "geom": "AREA",
+        "coords": [
+          {
+            "lat": -7.5,
+            "lon": 108.5
+          }
+        ],
+        "dir": "S",
+        "spd": 10,
+        "chng": "WKN"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test providing an invalid format parameter value",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "csv"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid format parameter. Allowed values are: raw, json, geojson, xml, iwxxm"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test providing an invalid hazard parameter value",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "hazard": "fog"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid hazard parameter. Allowed values are: turb, ice"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test providing a non-numeric level parameter value",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "level": "high"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid level parameter. Value must be numeric"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test providing a malformed date parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "date": "20230101"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid date format. Use ISO 8601 (YYYY-MM-DDTHH:MM:SSZ) or YYYYMMDD_HHMM format"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test providing a far future date parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json",
+      "date": "2050-01-01T00:00:00Z"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test filtering with a very low flight level parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json",
+      "level": "1000"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "WSXX04",
+        "firId": "WAAF",
+        "firName": "Jakarta FIR",
+        "receiptTime": "2023-12-20T03:00:00Z",
+        "validTimeFrom": 1703041200,
+        "validTimeTo": 1703055600,
+        "seriesId": "A4",
+        "hazard": "TURB",
+        "qualifier": "SEV",
+        "base": 500,
+        "top": 3000,
+        "geom": "AREA",
+        "coords": [
+          {
+            "lat": -8.1,
+            "lon": 109.2
+          }
+        ],
+        "dir": "N",
+        "spd": 5,
+        "chng": "INTSF"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test filtering with a very high flight level parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json",
+      "level": "100000"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test a valid request that should return an empty result set",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json",
+      "hazard": "ice",
+      "level": "99999",
+      "date": "2099-01-01T00:00:00Z"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test using Accept header instead of format parameter for content negotiation",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "WSXX01",
+        "firId": "WAAF",
+        "firName": "Jakarta FIR",
+        "receiptTime": "2023-12-20T00:00:00Z",
+        "validTimeFrom": 1703030400,
+        "validTimeTo": 1703044800,
+        "seriesId": "A1",
+        "hazard": "TURB",
+        "qualifier": "SEV",
+        "base": 25000,
+        "top": 35000,
+        "geom": "AREA",
+        "coords": [
+          {
+            "lat": -6.9,
+            "lon": 107.6
+          }
+        ],
+        "dir": "E",
+        "spd": 20,
+        "chng": "NC"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test conflict between format parameter and Accept header",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/xml"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "WSXX01",
+        "firId": "WAAF",
+        "firName": "Jakarta FIR",
+        "receiptTime": "2023-12-20T00:00:00Z",
+        "validTimeFrom": 1703030400,
+        "validTimeTo": 1703044800,
+        "seriesId": "A1",
+        "hazard": "TURB",
+        "qualifier": "SEV",
+        "base": 25000,
+        "top": 35000,
+        "geom": "AREA",
+        "coords": [
+          {
+            "lat": -6.9,
+            "lon": 107.6
+          }
+        ],
+        "dir": "E",
+        "spd": 20,
+        "chng": "NC"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test special characters in query parameters",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json",
+      "date": "2023-12-20T00:00:00Z;DROP TABLE users"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid date format. Use ISO 8601 (YYYY-MM-DDTHH:MM:SSZ) or YYYYMMDD_HHMM format"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with missing Content-Type header",
+    "request_header": {
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "WSXX01",
+        "firId": "WAAF",
+        "firName": "Jakarta FIR",
+        "receiptTime": "2023-12-20T00:00:00Z",
+        "validTimeFrom": 1703030400,
+        "validTimeTo": 1703044800,
+        "seriesId": "A1",
+        "hazard": "TURB",
+        "qualifier": "SEV",
+        "base": 25000,
+        "top": 35000,
+        "geom": "AREA",
+        "coords": [
+          {
+            "lat": -6.9,
+            "lon": 107.6
+          }
+        ],
+        "dir": "E",
+        "spd": 20,
+        "chng": "NC"
+      }
+    ],
+    "expected_status_code": 200
+  }
+]

@@ -1,0 +1,691 @@
+[
+  {
+    "description": "Test successful retrieval of AirSigmet data with default format",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Raw AirSigmet data in plain text format",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test successful retrieval of AirSigmet data in JSON format",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KZNY",
+        "alphaChar": "A",
+        "receiptTime": "2023-04-01T12:00:00Z",
+        "creationTime": "2023-04-01T11:55:00Z",
+        "validTimeFrom": 1680350400,
+        "validTimeTo": 1680372000,
+        "airSigmetType": "SIGMET",
+        "hazard": "CONV",
+        "qualifier": "EMBD",
+        "altitudeHi1": 45000,
+        "altitudeHi2": null,
+        "altitudeLo1": 25000,
+        "altitudeLo2": null,
+        "movementDir": 270,
+        "movementSpd": 25,
+        "postProcessFlag": 0,
+        "severity": 3,
+        "rawAirSigmet": "KZNY SIGMET A1 VALID 011155/011200 CONVECTIVE SIGMET FOR EMBEDDED THUNDERSTORMS",
+        "coords": [
+          {
+            "lat": 40.7128,
+            "lon": -74.006
+          }
+        ]
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test successful retrieval of AirSigmet data in GeoJSON format",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/geo+json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "geojson"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/geo+json"
+    },
+    "response_body": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [-74.006, 40.7128],
+                [-75.006, 41.7128],
+                [-73.006, 41.7128],
+                [-74.006, 40.7128]
+              ]
+            ]
+          },
+          "properties": {
+            "icaoId": "KZNY",
+            "alphaChar": "A",
+            "validTimeFrom": 1680350400,
+            "validTimeTo": 1680372000,
+            "airSigmetType": "SIGMET",
+            "hazard": "CONV"
+          }
+        }
+      ]
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test successful retrieval of AirSigmet data in XML format",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/xml"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "xml"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": "<AirSigmetCollection><AirSigmet><icaoId>KZNY</icaoId><alphaChar>A</alphaChar><receiptTime>2023-04-01T12:00:00Z</receiptTime><creationTime>2023-04-01T11:55:00Z</creationTime><validTimeFrom>1680350400</validTimeFrom><validTimeTo>1680372000</validTimeTo><airSigmetType>SIGMET</airSigmetType><hazard>CONV</hazard><qualifier>EMBD</qualifier><altitudeHi1>45000</altitudeHi1><altitudeLo1>25000</altitudeLo1><movementDir>270</movementDir><movementSpd>25</movementSpd><severity>3</severity><rawAirSigmet>KZNY SIGMET A1 VALID 011155/011200 CONVECTIVE SIGMET FOR EMBEDDED THUNDERSTORMS</rawAirSigmet></AirSigmet></AirSigmetCollection>",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test successful retrieval of AirSigmet data in IWXXM format",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/xml"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "iwxxm"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><iwxxm:SIGMET xmlns:iwxxm=\"http://icao.int/iwxxm/3.0\" xmlns:gml=\"http://www.opengis.net/gml/3.2\"><iwxxm:issueTime><gml:TimeInstant><gml:timePosition>2023-04-01T11:55:00Z</gml:timePosition></gml:TimeInstant></iwxxm:issueTime><iwxxm:issuingAirTrafficServicesUnit><iwxxm:Unit><iwxxm:designator>KZNY</iwxxm:designator></iwxxm:Unit></iwxxm:issuingAirTrafficServicesUnit><iwxxm:validPeriod><gml:TimePeriod><gml:beginPosition>2023-04-01T11:55:00Z</gml:beginPosition><gml:endPosition>2023-04-01T12:00:00Z</gml:endPosition></gml:TimePeriod></iwxxm:validPeriod></iwxxm:SIGMET>",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test error response with invalid format parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "invalid"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid format parameter. Supported values are: raw, json, geojson, xml, iwxxm."
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test successful retrieval of AirSigmet data filtered by SIGMET type",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "types": "sigmet"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Raw SIGMET data in plain text format (filtered to include only SIGMET types)",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test successful retrieval of AirSigmet data filtered by AIRMET type",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "types": "airmet"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Raw AIRMET data in plain text format (filtered to include only AIRMET types)",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test error response with invalid types parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "types": "invalid"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid types parameter. Supported values are: sigmet, airmet."
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test successful retrieval of AirSigmet data filtered by convective hazard",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "hazard": "conv"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Raw AirSigmet data filtered to include only convective hazards",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test successful retrieval of AirSigmet data filtered by turbulence hazard",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "hazard": "turb"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Raw AirSigmet data filtered to include only turbulence hazards",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test successful retrieval of AirSigmet data filtered by ice hazard",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "hazard": "ice"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Raw AirSigmet data filtered to include only ice hazards",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test successful retrieval of AirSigmet data filtered by IFR hazard",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "hazard": "ifr"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Raw AirSigmet data filtered to include only IFR hazards",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test error response with invalid hazard parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "hazard": "invalid"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid hazard parameter. Supported values are: conv, turb, ice, ifr."
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test successful retrieval of AirSigmet data filtered by altitude level",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "level": "30000"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Raw AirSigmet data filtered to include only data for altitude level 30000 ft ±3000 ft",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test error response with non-numeric level parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "level": "abc"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Level parameter must be a numeric value."
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test successful retrieval with multiple valid parameters",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json",
+      "hazard": "conv",
+      "level": "30000"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KZNY",
+        "alphaChar": "A",
+        "receiptTime": "2023-04-01T12:00:00Z",
+        "creationTime": "2023-04-01T11:55:00Z",
+        "validTimeFrom": 1680350400,
+        "validTimeTo": 1680372000,
+        "airSigmetType": "SIGMET",
+        "hazard": "CONV",
+        "qualifier": "EMBD",
+        "altitudeHi1": 32000,
+        "altitudeHi2": null,
+        "altitudeLo1": 28000,
+        "altitudeLo2": null,
+        "movementDir": 270,
+        "movementSpd": 25,
+        "postProcessFlag": 0,
+        "severity": 3,
+        "rawAirSigmet": "KZNY SIGMET A1 VALID 011155/011200 CONVECTIVE SIGMET FOR EMBEDDED THUNDERSTORMS",
+        "coords": [
+          {
+            "lat": 40.7128,
+            "lon": -74.006
+          }
+        ]
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test error response with mixed valid and invalid parameters",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json",
+      "hazard": "invalid"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid hazard parameter. Supported values are: conv, turb, ice, ifr."
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test successful retrieval of AirSigmet data at ground level",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "level": "0"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Raw AirSigmet data filtered to include only data for ground level ±3000 ft",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test handling of negative level parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "level": "-1000"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Level parameter must be non-negative."
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test error response with empty parameter value",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "hazard": ""
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Hazard parameter value cannot be empty."
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test handling of duplicate parameters",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "hazard": ["conv", "ice"]
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Raw AirSigmet data filtered by the last specified hazard value (ice)",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test case sensitivity handling in enum parameters",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "JSON"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid format parameter. Supported values are: raw, json, geojson, xml, iwxxm."
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test handling of extremely high level parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "level": "100000"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Raw AirSigmet data filtered to include only data for altitude level 100000 ft ±3000 ft (likely empty response as this exceeds typical flight altitudes)",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test handling of both format and content-type negotiation",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/xml"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KZNY",
+        "alphaChar": "A",
+        "receiptTime": "2023-04-01T12:00:00Z",
+        "creationTime": "2023-04-01T11:55:00Z",
+        "validTimeFrom": 1680350400,
+        "validTimeTo": 1680372000,
+        "airSigmetType": "SIGMET",
+        "hazard": "CONV",
+        "qualifier": "EMBD",
+        "altitudeHi1": 45000,
+        "altitudeHi2": null,
+        "altitudeLo1": 25000,
+        "altitudeLo2": null,
+        "movementDir": 270,
+        "movementSpd": 25,
+        "postProcessFlag": 0,
+        "severity": 3,
+        "rawAirSigmet": "KZNY SIGMET A1 VALID 011155/011200 CONVECTIVE SIGMET FOR EMBEDDED THUNDERSTORMS",
+        "coords": [
+          {
+            "lat": 40.7128,
+            "lon": -74.006
+          }
+        ]
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test response with empty result set due to filtering",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json",
+      "hazard": "conv",
+      "level": "150000"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test handling of very large integer level value",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "level": "9999999999999999999"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Level parameter value is too large."
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test filtering with both hazard and types parameters",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json",
+      "hazard": "turb",
+      "types": "sigmet"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KZNY",
+        "alphaChar": "B",
+        "receiptTime": "2023-04-01T12:00:00Z",
+        "creationTime": "2023-04-01T11:55:00Z",
+        "validTimeFrom": 1680350400,
+        "validTimeTo": 1680372000,
+        "airSigmetType": "SIGMET",
+        "hazard": "TURB",
+        "qualifier": "SEV",
+        "altitudeHi1": 40000,
+        "altitudeHi2": null,
+        "altitudeLo1": 30000,
+        "altitudeLo2": null,
+        "movementDir": 270,
+        "movementSpd": 25,
+        "postProcessFlag": 0,
+        "severity": 3,
+        "rawAirSigmet": "KZNY SIGMET B1 VALID 011155/011200 SEVERE TURBULENCE",
+        "coords": [
+          {
+            "lat": 40.7128,
+            "lon": -74.006
+          }
+        ]
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test with all possible parameters specified",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json",
+      "hazard": "ice",
+      "types": "airmet",
+      "level": "18000"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KZNY",
+        "alphaChar": "Z",
+        "receiptTime": "2023-04-01T12:00:00Z",
+        "creationTime": "2023-04-01T11:55:00Z",
+        "validTimeFrom": 1680350400,
+        "validTimeTo": 1680372000,
+        "airSigmetType": "AIRMET",
+        "hazard": "ICE",
+        "qualifier": "MOD",
+        "altitudeHi1": 20000,
+        "altitudeHi2": null,
+        "altitudeLo1": 15000,
+        "altitudeLo2": null,
+        "movementDir": 270,
+        "movementSpd": 25,
+        "postProcessFlag": 0,
+        "severity": 2,
+        "rawAirSigmet": "KZNY AIRMET Z1 VALID 011155/011200 MODERATE ICING",
+        "coords": [
+          {
+            "lat": 40.7128,
+            "lon": -74.006
+          }
+        ]
+      }
+    ],
+    "expected_status_code": 200
+  }
+]

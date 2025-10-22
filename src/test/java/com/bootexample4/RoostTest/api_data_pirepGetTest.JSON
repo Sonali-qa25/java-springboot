@@ -1,0 +1,710 @@
+[
+  {
+    "description": "Valid request with bounding box returns successful response",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "receiptTime": "2023-12-20T10:30:45Z",
+        "obsTime": 1703069445,
+        "qcField": 0,
+        "icaoId": "KORD",
+        "acType": "B737",
+        "lat": 41.5,
+        "lon": -87.2,
+        "fltLvl": "FL350",
+        "fltLvlType": "CRUISE",
+        "clouds": [
+          {
+            "cover": "SCT",
+            "base": 25000,
+            "top": 30000
+          }
+        ],
+        "visib": "10SM",
+        "wxString": "LIGHT CHOP",
+        "temp": -45,
+        "wdir": 270,
+        "wspd": 35,
+        "tbBas1": 30000,
+        "tbTop1": 35000,
+        "tbInt1": "LGT",
+        "tbType1": "CHOP",
+        "tbFreq1": "OCNL",
+        "pirepType": "PIREP",
+        "rawOb": "UA /OV KORD/TM 1030/FL350/TP B737/SK SCT250-300/TB LGT CHOP 300-350/TA M45/WV 270035"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Valid request with airport ID and distance returns successful response",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "id": "KORD",
+      "distance": "50"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "receiptTime": "2023-12-20T10:30:45Z",
+        "obsTime": 1703069445,
+        "qcField": 0,
+        "icaoId": "KORD",
+        "acType": "B737",
+        "lat": 41.5,
+        "lon": -87.2,
+        "fltLvl": "FL350",
+        "fltLvlType": "CRUISE",
+        "pirepType": "PIREP",
+        "rawOb": "UA /OV KORD/TM 1030/FL350/TP B737/SK SCT250-300/TB LGT CHOP 300-350/TA M45/WV 270035"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Request with JSON format parameter returns formatted JSON response",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85",
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "receiptTime": "2023-12-20T10:30:45Z",
+        "obsTime": 1703069445,
+        "qcField": 0,
+        "icaoId": "KORD",
+        "acType": "B737",
+        "lat": 41.5,
+        "lon": -87.2,
+        "fltLvl": "FL350",
+        "fltLvlType": "CRUISE",
+        "pirepType": "PIREP",
+        "rawOb": "UA /OV KORD/TM 1030/FL350/TP B737/SK SCT250-300/TB LGT CHOP 300-350/TA M45/WV 270035"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Request with GeoJSON format parameter returns formatted GeoJSON response",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/geo+json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85",
+      "format": "geojson"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/geo+json"
+    },
+    "response_body": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [-87.2, 41.5]
+          },
+          "properties": {
+            "receiptTime": "2023-12-20T10:30:45Z",
+            "obsTime": 1703069445,
+            "qcField": 0,
+            "icaoId": "KORD",
+            "acType": "B737",
+            "fltLvl": "FL350",
+            "fltLvlType": "CRUISE",
+            "pirepType": "PIREP",
+            "rawOb": "UA /OV KORD/TM 1030/FL350/TP B737/SK SCT250-300/TB LGT CHOP 300-350/TA M45/WV 270035"
+          }
+        }
+      ]
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Request with XML format parameter returns formatted XML response",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/xml"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85",
+      "format": "xml"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<pireps>\n  <pirep>\n    <receiptTime>2023-12-20T10:30:45Z</receiptTime>\n    <obsTime>1703069445</obsTime>\n    <qcField>0</qcField>\n    <icaoId>KORD</icaoId>\n    <acType>B737</acType>\n    <lat>41.5</lat>\n    <lon>-87.2</lon>\n    <fltLvl>FL350</fltLvl>\n    <fltLvlType>CRUISE</fltLvlType>\n    <pirepType>PIREP</pirepType>\n    <rawOb>UA /OV KORD/TM 1030/FL350/TP B737/SK SCT250-300/TB LGT CHOP 300-350/TA M45/WV 270035</rawOb>\n  </pirep>\n</pireps>",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Request with raw format parameter returns plain text response",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85",
+      "format": "raw"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "UA /OV KORD/TM 1030/FL350/TP B737/SK SCT250-300/TB LGT CHOP 300-350/TA M45/WV 270035",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Request with decoded format parameter returns decoded response",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85",
+      "format": "decoded"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "receiptTime": "2023-12-20T10:30:45Z",
+        "obsTime": 1703069445,
+        "icaoId": "KORD",
+        "acType": "B737",
+        "lat": 41.5,
+        "lon": -87.2,
+        "fltLvl": "FL350",
+        "fltLvlType": "CRUISE",
+        "clouds": [
+          {
+            "cover": "SCT",
+            "base": 25000,
+            "top": 30000
+          }
+        ],
+        "temp": -45,
+        "wdir": 270,
+        "wspd": 35,
+        "tbInt1": "LGT",
+        "tbType1": "CHOP",
+        "tbBas1": 30000,
+        "tbTop1": 35000,
+        "decoded": "Pilot Report at 10:30 UTC: Boeing 737 at Flight Level 350 near Chicago O'Hare reported scattered clouds between 25,000 and 30,000 feet, light chop between 30,000 and 35,000 feet, temperature -45°C, and winds from 270° at 35 knots."
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Filtering reports using age parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85",
+      "age": "3"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "receiptTime": "2023-12-20T10:30:45Z",
+        "obsTime": 1703069445,
+        "icaoId": "KORD",
+        "pirepType": "PIREP",
+        "rawOb": "UA /OV KORD/TM 1030/FL350/TP B737/SK SCT250-300/TB LGT CHOP 300-350/TA M45/WV 270035"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Filtering reports using level parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85",
+      "level": "35000"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "receiptTime": "2023-12-20T10:30:45Z",
+        "obsTime": 1703069445,
+        "icaoId": "KORD",
+        "fltLvl": "FL350",
+        "pirepType": "PIREP",
+        "rawOb": "UA /OV KORD/TM 1030/FL350/TP B737/SK SCT250-300/TB LGT CHOP 300-350/TA M45/WV 270035"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Filtering reports using intensity parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85",
+      "inten": "mod"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "receiptTime": "2023-12-20T11:15:30Z",
+        "obsTime": 1703071530,
+        "icaoId": "KDTW",
+        "tbInt1": "MOD",
+        "tbType1": "TURB",
+        "pirepType": "PIREP",
+        "rawOb": "UA /OV KDTW/TM 1115/FL280/TP A320/TB MOD TURB 280-310/TA M52/WV 290045"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Filtering reports using date parameter (string format)",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85",
+      "date": "202312200000"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "receiptTime": "2023-12-20T00:05:22Z",
+        "obsTime": 1703030722,
+        "icaoId": "KORD",
+        "pirepType": "PIREP",
+        "rawOb": "UA /OV KORD/TM 0005/FL290/TP B737/SK OVC250-280/TB NEG/TA M48/WV 265030"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Filtering reports using date parameter (ISO format)",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85",
+      "date": "2023-12-20T00:00:00Z"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "receiptTime": "2023-12-20T00:05:22Z",
+        "obsTime": 1703030722,
+        "icaoId": "KORD",
+        "pirepType": "PIREP",
+        "rawOb": "UA /OV KORD/TM 0005/FL290/TP B737/SK OVC250-280/TB NEG/TA M48/WV 265030"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Missing required location parameters returns error",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Required location parameter missing: must provide either bbox or both id and distance"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Invalid bbox format returns error",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,invalid,-85"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid bbox parameter format: must be lat1,lon1,lat2,lon2"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Invalid bbox range returns error",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "100,-200,120,-185"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid bbox parameter range: latitude must be between -90 and 90, longitude must be between -180 and 180"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Invalid distance parameter returns error",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "id": "KORD",
+      "distance": "abc"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid distance parameter: must be a number"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Invalid format parameter returns error",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85",
+      "format": "html"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid format parameter: must be one of raw, decoded, json, geojson, xml"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Invalid age parameter returns error",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85",
+      "age": "invalid"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid age parameter: must be a number"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Invalid level parameter returns error",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85",
+      "level": "xyz"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid level parameter: must be a number"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Invalid intensity parameter returns error",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85",
+      "inten": "extreme"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid intensity parameter: must be one of lgt, mod, sev"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Invalid date format returns error",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85",
+      "date": "12-20-2023"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid date format: must be YYYYMMDDHHMM or ISO 8601 format"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "ID parameter without distance returns error",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "id": "KORD"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Missing required parameter: when id is provided, distance is also required"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Distance parameter without ID returns error",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "distance": "50"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Missing required parameter: when distance is provided, id is also required"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Empty parameter values use defaults",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85",
+      "format": "",
+      "level": ""
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "UA /OV KORD/TM 1030/FL350/TP B737/SK SCT250-300/TB LGT CHOP 300-350/TA M45/WV 270035",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Valid request with all parameters returns filtered data",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85",
+      "format": "json",
+      "age": "3",
+      "level": "30000",
+      "inten": "lgt",
+      "date": "2023-12-20T00:00:00Z"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "receiptTime": "2023-12-20T02:15:30Z",
+        "obsTime": 1703038530,
+        "icaoId": "KORD",
+        "fltLvl": "FL300",
+        "tbInt1": "LGT",
+        "pirepType": "PIREP",
+        "rawOb": "UA /OV KORD/TM 0215/FL300/TP A320/TB LGT TURB 290-310/TA M50/WV 280040"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "No matching data returns empty array",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85",
+      "date": "2099-12-20T00:00:00Z"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Special characters in parameters are properly handled",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85",
+      "id": "K%20O%20R%20D"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid airport ID format"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Duplicate parameters - last value is used",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/xml"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85",
+      "format": ["json", "xml"]
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<pireps>\n  <pirep>\n    <receiptTime>2023-12-20T10:30:45Z</receiptTime>\n    <obsTime>1703069445</obsTime>\n    <icaoId>KORD</icaoId>\n    <pirepType>PIREP</pirepType>\n    <rawOb>UA /OV KORD/TM 1030/FL350/TP B737/SK SCT250-300/TB LGT CHOP 300-350/TA M45/WV 270035</rawOb>\n  </pirep>\n</pireps>",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Request with very large bounding box is processed",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "-90,-180,90,180",
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "receiptTime": "2023-12-20T10:30:45Z",
+        "obsTime": 1703069445,
+        "icaoId": "KORD",
+        "pirepType": "PIREP",
+        "rawOb": "UA /OV KORD/TM 1030/FL350/TP B737/SK SCT250-300/TB LGT CHOP 300-350/TA M45/WV 270035"
+      },
+      {
+        "receiptTime": "2023-12-20T10:15:20Z",
+        "obsTime": 1703068520,
+        "icaoId": "EGLL",
+        "pirepType": "AIREP",
+        "rawOb": "ARP EGLL 1015 B777 N5130 W00015 FL370 MS57 270/65"
+      }
+    ],
+    "expected_status_code": 200
+  }
+]

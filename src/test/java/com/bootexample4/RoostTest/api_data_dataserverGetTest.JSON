@@ -1,0 +1,761 @@
+[
+  {
+    "description": "Retrieve METAR data for a specific station",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "requestType": "retrieve",
+      "dataSource": "metars",
+      "stationString": "KMCI"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": {
+      "response": {
+        "data": {
+          "METAR": [
+            {
+              "station_id": "KMCI",
+              "raw_text": "KMCI 241453Z 32010KT 10SM FEW150 BKN250 01/M04 A3009 RMK AO2 SLP191 T00111044",
+              "temp_c": 1.1,
+              "wind_dir_degrees": 320,
+              "wind_speed_kt": 10
+            }
+          ]
+        }
+      }
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Retrieve METAR data for multiple stations",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "requestType": "retrieve",
+      "dataSource": "metars",
+      "stationString": "KMCI,KORD,KBOS"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": {
+      "response": {
+        "data": {
+          "METAR": [
+            {
+              "station_id": "KMCI"
+            },
+            {
+              "station_id": "KORD"
+            },
+            {
+              "station_id": "KBOS"
+            }
+          ]
+        }
+      }
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Retrieve METAR data using bounding box coordinates",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "requestType": "retrieve",
+      "dataSource": "metars",
+      "boundingBox": "40,-90,45,-85"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": {
+      "response": {
+        "data": {
+          "METAR": [
+            {
+              "station_id": "KSTL"
+            }
+          ]
+        }
+      }
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Retrieve METAR data in CSV format",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "requestType": "retrieve",
+      "dataSource": "metars",
+      "stationString": "KMCI",
+      "format": "csv"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/csv"
+    },
+    "response_body": "raw_text,station_id,observation_time,latitude,longitude,temp_c,dewpoint_c,wind_dir_degrees,wind_speed_kt\nKMCI 241453Z 32010KT 10SM FEW150 BKN250 01/M04 A3009 RMK AO2 SLP191 T00111044,KMCI,2023-12-24T14:53:00Z,39.2976,-94.7139,1.1,-4.4,320,10",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Retrieve TAF data for a specific station",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "requestType": "retrieve",
+      "dataSource": "tafs",
+      "stationString": "KMCI"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": {
+      "response": {
+        "data": {
+          "TAF": [
+            {
+              "station_id": "KMCI",
+              "raw_text": "KMCI 241130Z 2412/2512 32012KT P6SM SCT150 BKN250"
+            }
+          ]
+        }
+      }
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Retrieve PIREP (aircraft reports) data using radial distance",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "requestType": "retrieve",
+      "dataSource": "aircraftreports",
+      "radialDistance": "20;-105,39"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": {
+      "response": {
+        "data": {
+          "AircraftReport": [
+            {
+              "report_type": "PIREP",
+              "receipt_time": "2023-12-24T14:45:00Z",
+              "latitude": 39.1,
+              "longitude": -104.9
+            }
+          ]
+        }
+      }
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Retrieve METAR data filtered by time range",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "requestType": "retrieve",
+      "dataSource": "metars",
+      "stationString": "KMCI",
+      "startTime": "2023-12-20T00:00:00Z",
+      "endTime": "2023-12-23T23:57:29Z"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": {
+      "response": {
+        "data": {
+          "METAR": [
+            {
+              "station_id": "KMCI",
+              "observation_time": "2023-12-21T12:53:00Z"
+            }
+          ]
+        }
+      }
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Retrieve METAR data filtered by hours before now",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "requestType": "retrieve",
+      "dataSource": "metars",
+      "stationString": "KMCI",
+      "hoursBeforeNow": 3
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": {
+      "response": {
+        "data": {
+          "METAR": [
+            {
+              "station_id": "KMCI",
+              "observation_time": "2023-12-24T14:53:00Z"
+            }
+          ]
+        }
+      }
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Retrieve METAR data using mostRecentForEachStation constraint",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "requestType": "retrieve",
+      "dataSource": "metars",
+      "stationString": "KMCI,KORD,KBOS",
+      "mostRecentForEachStation": "constraint"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": {
+      "response": {
+        "data": {
+          "METAR": [
+            {
+              "station_id": "KMCI",
+              "observation_time": "2023-12-24T14:53:00Z"
+            },
+            {
+              "station_id": "KORD",
+              "observation_time": "2023-12-24T14:51:00Z"
+            },
+            {
+              "station_id": "KBOS",
+              "observation_time": "2023-12-24T14:54:00Z"
+            }
+          ]
+        }
+      }
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Retrieve METAR data for all stations in a state",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "requestType": "retrieve",
+      "dataSource": "metars",
+      "stationString": "@WA"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": {
+      "response": {
+        "data": {
+          "METAR": [
+            {
+              "station_id": "KSEA"
+            },
+            {
+              "station_id": "KGEG"
+            }
+          ]
+        }
+      }
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Retrieve GAIRMET data",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "requestType": "retrieve",
+      "dataSource": "gairmets",
+      "hoursBeforeNow": 6
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": {
+      "response": {
+        "data": {
+          "GAIRMET": [
+            {
+              "hazard": "IFR"
+            }
+          ]
+        }
+      }
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Missing required requestType parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "dataSource": "metars",
+      "stationString": "KMCI"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": {
+      "response": {
+        "status": "error",
+        "error": "Missing required parameter: requestType"
+      }
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Missing required dataSource parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "requestType": "retrieve",
+      "stationString": "KMCI"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": {
+      "response": {
+        "status": "error",
+        "error": "Missing required parameter: dataSource"
+      }
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Invalid requestType enum value",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "requestType": "invalid",
+      "dataSource": "metars",
+      "stationString": "KMCI"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": {
+      "response": {
+        "status": "error",
+        "error": "Invalid requestType value: 'invalid'. Allowed values are: retrieve"
+      }
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Invalid dataSource enum value",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "requestType": "retrieve",
+      "dataSource": "invalid",
+      "stationString": "KMCI"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": {
+      "response": {
+        "status": "error",
+        "error": "Invalid dataSource value: 'invalid'. Allowed values are: metars, tafs, aircraftreports, aisigmets, gairmets"
+      }
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Missing both stationString and boundingBox parameters",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "requestType": "retrieve",
+      "dataSource": "metars"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": {
+      "response": {
+        "status": "error",
+        "error": "Either stationString or boundingBox must be provided"
+      }
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Invalid boundingBox format",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "requestType": "retrieve",
+      "dataSource": "metars",
+      "boundingBox": "40,-90,invalid"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": {
+      "response": {
+        "status": "error",
+        "error": "Invalid boundingBox format. Expected format: minLat,minLon,maxLat,maxLon"
+      }
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Invalid time format for startTime parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "requestType": "retrieve",
+      "dataSource": "metars",
+      "stationString": "KMCI",
+      "startTime": "invalid-time-format"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": {
+      "response": {
+        "status": "error",
+        "error": "Invalid startTime format. Expected ISO 8601 format (YYYY-MM-DDTHH:MM:SSZ) or Unix epoch time"
+      }
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "TAF data requested with unsupported CSV format",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "requestType": "retrieve",
+      "dataSource": "tafs",
+      "stationString": "KMCI",
+      "format": "csv"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": {
+      "response": {
+        "status": "error",
+        "error": "CSV format is not available for TAF data"
+      }
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Invalid format enum value",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "requestType": "retrieve",
+      "dataSource": "metars",
+      "stationString": "KMCI",
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": {
+      "response": {
+        "status": "error",
+        "error": "Invalid format value: 'json'. Allowed values are: xml, csv"
+      }
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "RadialDistance parameter used with non-PIREP data source",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "requestType": "retrieve",
+      "dataSource": "metars",
+      "radialDistance": "20;-105,39"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": {
+      "response": {
+        "status": "error",
+        "error": "radialDistance parameter is only applicable for dataSource=aircraftreports"
+      }
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Invalid radialDistance format",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "requestType": "retrieve",
+      "dataSource": "aircraftreports",
+      "radialDistance": "20,-105,39"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": {
+      "response": {
+        "status": "error",
+        "error": "Invalid radialDistance format. Expected format: radius;lon,lat"
+      }
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "MostRecentForEachStation parameter used with incompatible data source",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "requestType": "retrieve",
+      "dataSource": "gairmets",
+      "stationString": "@WA",
+      "mostRecentForEachStation": "constraint"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": {
+      "response": {
+        "status": "error",
+        "error": "mostRecentForEachStation parameter is only applicable for dataSource=metars or dataSource=tafs"
+      }
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Empty stationString parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "requestType": "retrieve",
+      "dataSource": "metars",
+      "stationString": ""
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": {
+      "response": {
+        "status": "error",
+        "error": "stationString parameter cannot be empty"
+      }
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Conflicting time parameters",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "requestType": "retrieve",
+      "dataSource": "metars",
+      "stationString": "KMCI",
+      "hoursBeforeNow": 3,
+      "startTime": "2023-12-20T00:00:00Z"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": {
+      "response": {
+        "status": "error",
+        "error": "Conflicting time parameters: hoursBeforeNow cannot be used with startTime/endTime"
+      }
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Request with epoch time format for startTime",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "requestType": "retrieve",
+      "dataSource": "metars",
+      "stationString": "KMCI",
+      "startTime": "1703052000"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": {
+      "response": {
+        "data": {
+          "METAR": [
+            {
+              "station_id": "KMCI",
+              "observation_time": "2023-12-20T00:00:00Z"
+            }
+          ]
+        }
+      }
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Invalid mostRecentForEachStation enum value",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "requestType": "retrieve",
+      "dataSource": "metars",
+      "stationString": "KMCI",
+      "mostRecentForEachStation": "invalid"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": {
+      "response": {
+        "status": "error",
+        "error": "Invalid mostRecentForEachStation value: 'invalid'. Allowed values are: constraint, postfilter"
+      }
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Request with negative hoursBeforeNow value",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "requestType": "retrieve",
+      "dataSource": "metars",
+      "stationString": "KMCI",
+      "hoursBeforeNow": -3
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": {
+      "response": {
+        "status": "error",
+        "error": "hoursBeforeNow parameter must be a positive number"
+      }
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Retrieve station data with end time before start time",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "requestType": "retrieve",
+      "dataSource": "metars",
+      "stationString": "KMCI",
+      "startTime": "2023-12-23T00:00:00Z",
+      "endTime": "2023-12-20T00:00:00Z"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": {
+      "response": {
+        "status": "error",
+        "error": "endTime must be later than startTime"
+      }
+    },
+    "expected_status_code": 400
+  }
+]

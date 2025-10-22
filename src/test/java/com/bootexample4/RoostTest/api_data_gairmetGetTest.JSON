@@ -1,0 +1,455 @@
+[
+  {
+    "description": "Test that the API returns raw format when no format is specified",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Raw G-AIRMET data",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test API with valid type, hazard, and json format parameters",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "type": "sierra",
+      "hazard": "ifr",
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "tag": "IFR_01",
+        "forecastHour": 0,
+        "validTime": "2023-12-20T00:00:00Z",
+        "hazard": "ifr",
+        "geometryType": "AREA",
+        "latlonpairs": 6,
+        "due_to": "Fog and low stratus",
+        "receiptTime": 1703030400,
+        "issueTime": 1703030400,
+        "expireTime": 1703052000,
+        "product": "SIERRA",
+        "coords": [
+          {"lat": 45.0, "lon": -120.0},
+          {"lat": 45.5, "lon": -119.5}
+        ]
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test API with a specific date parameter and geojson format",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/geo+json"
+    },
+    "request_body": {},
+    "query_params": {
+      "date": "2023-12-20T00:00:00Z",
+      "format": "geojson"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/geo+json"
+    },
+    "response_body": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {
+            "tag": "IFR_01",
+            "forecastHour": 0,
+            "validTime": "2023-12-20T00:00:00Z",
+            "hazard": "ifr",
+            "due_to": "Fog and low stratus",
+            "product": "SIERRA"
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[[-120.0, 45.0], [-119.5, 45.5], [-120.0, 45.0]]]
+          }
+        }
+      ]
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test that API returns XML format when requested",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/xml"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "xml"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><gairmetData><gairmet><tag>IFR_01</tag><forecastHour>0</forecastHour><validTime>2023-12-20T00:00:00Z</validTime><hazard>ifr</hazard><geometryType>AREA</geometryType><latlonpairs>6</latlonpairs><due_to>Fog and low stratus</due_to><product>SIERRA</product></gairmet></gairmetData>",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test API with invalid type parameter value",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "type": "invalid"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid value for parameter 'type'. Must be one of: sierra, tango, zulu"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API with invalid hazard parameter value",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "hazard": "invalid"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid value for parameter 'hazard'. Must be one of: turb-hi, turb-lo, llws, sfc_wind, ifr, mtn_obs, ice, fzlvl"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API with invalid format parameter value",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "invalid"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid value for parameter 'format'. Must be one of: raw, json, geojson, xml"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API with malformed date parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "date": "20231220"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid date format. Please use ISO 8601 (e.g. 2023-12-20T00:00:00Z) or yyyyMMddHHmm format (e.g. 202312200000)"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API with date far in the future",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "date": "2099-12-31T00:00:00Z"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "No data available for the specified date"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API with all valid parameters specified",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/xml"
+    },
+    "request_body": {},
+    "query_params": {
+      "type": "zulu",
+      "format": "xml",
+      "hazard": "ice",
+      "date": "2023-12-20T00:00:00Z"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><gairmetData><gairmet><tag>ICE_01</tag><forecastHour>0</forecastHour><validTime>2023-12-20T00:00:00Z</validTime><hazard>ice</hazard><geometryType>AREA</geometryType><latlonpairs>6</latlonpairs><due_to>Moderate icing</due_to><product>ZULU</product></gairmet></gairmetData>",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test API with empty parameter values",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "type": "",
+      "hazard": "",
+      "format": "",
+      "date": ""
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Parameter 'type' cannot be empty if specified"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API with valid yyyymmdd_hhmm date format",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "date": "202312200000",
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "tag": "IFR_01",
+        "forecastHour": 0,
+        "validTime": "2023-12-20T00:00:00Z",
+        "hazard": "ifr",
+        "geometryType": "AREA",
+        "latlonpairs": 6,
+        "due_to": "Fog and low stratus",
+        "receiptTime": 1703030400,
+        "issueTime": 1703030400,
+        "expireTime": 1703052000,
+        "product": "SIERRA",
+        "coords": [
+          {"lat": 45.0, "lon": -120.0},
+          {"lat": 45.5, "lon": -119.5}
+        ]
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test API with duplicate parameters of different values",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": ["json", "xml"]
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Duplicate parameter detected: format"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test if API handles case-insensitive enum values",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "type": "SIERRA",
+      "format": "JSON"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "tag": "IFR_01",
+        "forecastHour": 0,
+        "validTime": "2023-12-20T00:00:00Z",
+        "hazard": "ifr",
+        "geometryType": "AREA",
+        "latlonpairs": 6,
+        "due_to": "Fog and low stratus",
+        "receiptTime": 1703030400,
+        "issueTime": 1703030400,
+        "expireTime": 1703052000,
+        "product": "SIERRA",
+        "coords": [
+          {"lat": 45.0, "lon": -120.0},
+          {"lat": 45.5, "lon": -119.5}
+        ]
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test API with numeric value for string enum parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "type": "123"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid value for parameter 'type'. Must be one of: sierra, tango, zulu"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API with special characters in parameters",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "type": "sierra%20extra"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid value for parameter 'type'. Must be one of: sierra, tango, zulu"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API with HTTP methods other than GET",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Method Not Allowed"
+    },
+    "expected_status_code": 405
+  },
+  {
+    "description": "Test API with multiple types to filter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "type": ["sierra", "tango"]
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Multiple values not supported for parameter 'type'"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API with large number of query parameters",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "type": "sierra",
+      "hazard": "ifr",
+      "format": "json",
+      "date": "2023-12-20T00:00:00Z",
+      "extra1": "value1",
+      "extra2": "value2",
+      "extra3": "value3",
+      "extra4": "value4",
+      "extra5": "value5"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Unknown parameters: extra1, extra2, extra3, extra4, extra5"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API with combination of valid and invalid parameters",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "type": "sierra",
+      "hazard": "invalid-hazard"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid value for parameter 'hazard'. Must be one of: turb-hi, turb-lo, llws, sfc_wind, ifr, mtn_obs, ice, fzlvl"
+    },
+    "expected_status_code": 400
+  }
+]

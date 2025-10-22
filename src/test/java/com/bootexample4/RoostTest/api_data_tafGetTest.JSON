@@ -1,0 +1,1285 @@
+[
+  {
+    "description": "Test a valid request with station IDs parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI,KORD,KBOS"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "dbPopTime": "2023-12-20T10:15:00Z",
+        "bulletinTime": "2023-12-20T10:00:00Z",
+        "issueTime": "2023-12-20T10:00:00Z",
+        "validTimeFrom": 1703066400,
+        "validTimeTo": 1703109600,
+        "rawTAF": "TAF KMCI 201000Z 2010/2112 32010KT P6SM SCT150 FM201600 34012G20KT P6SM FEW250",
+        "mostRecent": 1,
+        "remarks": "",
+        "lat": 39.2976,
+        "lon": -94.7139,
+        "elev": 1026,
+        "prior": 0,
+        "name": "KANSAS CITY INTL",
+        "fcsts": [
+          {
+            "timeFrom": 1703066400,
+            "timeTo": 1703109600,
+            "timeBec": 1703088000,
+            "fcstChange": "FM",
+            "probability": 0,
+            "wdir": 340,
+            "wspd": 12,
+            "wgst": 20,
+            "wshearHgt": 0,
+            "wshearDir": 0,
+            "wshearSpd": 0,
+            "visib": "P6SM",
+            "altim": 0,
+            "vertVis": 0,
+            "wxString": "",
+            "notDecoded": "",
+            "clouds": [
+              {
+                "cover": "FEW",
+                "base": 25000
+              }
+            ],
+            "icgTurb": [],
+            "temp": []
+          }
+        ]
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test a valid request with bounding box parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KORD",
+        "dbPopTime": "2023-12-20T10:15:00Z",
+        "bulletinTime": "2023-12-20T10:00:00Z",
+        "issueTime": "2023-12-20T10:00:00Z",
+        "validTimeFrom": 1703066400,
+        "validTimeTo": 1703109600,
+        "rawTAF": "TAF KORD 201000Z 2010/2112 30012KT P6SM FEW120 SCT250 TEMPO 2010/2014 5SM -SHRA",
+        "mostRecent": 1,
+        "remarks": "",
+        "lat": 41.9742,
+        "lon": -87.9073,
+        "elev": 668,
+        "prior": 0,
+        "name": "CHICAGO O'HARE INTL",
+        "fcsts": [
+          {
+            "timeFrom": 1703066400,
+            "timeTo": 1703109600,
+            "timeBec": 0,
+            "fcstChange": "",
+            "probability": 0,
+            "wdir": 300,
+            "wspd": 12,
+            "wgst": 0,
+            "wshearHgt": 0,
+            "wshearDir": 0,
+            "wshearSpd": 0,
+            "visib": "P6SM",
+            "altim": 0,
+            "vertVis": 0,
+            "wxString": "",
+            "notDecoded": "",
+            "clouds": [
+              {
+                "cover": "FEW",
+                "base": 12000
+              },
+              {
+                "cover": "SCT",
+                "base": 25000
+              }
+            ],
+            "icgTurb": [],
+            "temp": []
+          }
+        ]
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test a valid request using state identifier format",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "@WA"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KSEA",
+        "dbPopTime": "2023-12-20T10:15:00Z",
+        "bulletinTime": "2023-12-20T10:00:00Z",
+        "issueTime": "2023-12-20T10:00:00Z",
+        "validTimeFrom": 1703066400,
+        "validTimeTo": 1703109600,
+        "rawTAF": "TAF KSEA 201000Z 2010/2112 27008KT P6SM OVC035 TEMPO 2010/2016 5SM -RA BKN025",
+        "mostRecent": 1,
+        "remarks": "",
+        "lat": 47.4444,
+        "lon": -122.3139,
+        "elev": 432,
+        "prior": 0,
+        "name": "SEATTLE-TACOMA INTL",
+        "fcsts": [
+          {
+            "timeFrom": 1703066400,
+            "timeTo": 1703109600,
+            "timeBec": 0,
+            "fcstChange": "",
+            "probability": 0,
+            "wdir": 270,
+            "wspd": 8,
+            "wgst": 0,
+            "wshearHgt": 0,
+            "wshearDir": 0,
+            "wshearSpd": 0,
+            "visib": "P6SM",
+            "altim": 0,
+            "vertVis": 0,
+            "wxString": "",
+            "notDecoded": "",
+            "clouds": [
+              {
+                "cover": "OVC",
+                "base": 3500
+              }
+            ],
+            "icgTurb": [],
+            "temp": []
+          }
+        ]
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test requesting data in JSON format",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "dbPopTime": "2023-12-20T10:15:00Z",
+        "bulletinTime": "2023-12-20T10:00:00Z",
+        "issueTime": "2023-12-20T10:00:00Z",
+        "validTimeFrom": 1703066400,
+        "validTimeTo": 1703109600,
+        "rawTAF": "TAF KMCI 201000Z 2010/2112 32010KT P6SM SCT150 FM201600 34012G20KT P6SM FEW250",
+        "mostRecent": 1,
+        "remarks": "",
+        "lat": 39.2976,
+        "lon": -94.7139,
+        "elev": 1026,
+        "prior": 0,
+        "name": "KANSAS CITY INTL",
+        "fcsts": [
+          {
+            "timeFrom": 1703066400,
+            "timeTo": 1703109600,
+            "timeBec": 1703088000,
+            "fcstChange": "FM",
+            "probability": 0,
+            "wdir": 340,
+            "wspd": 12,
+            "wgst": 20,
+            "wshearHgt": 0,
+            "wshearDir": 0,
+            "wshearSpd": 0,
+            "visib": "P6SM",
+            "altim": 0,
+            "vertVis": 0,
+            "wxString": "",
+            "notDecoded": "",
+            "clouds": [
+              {
+                "cover": "FEW",
+                "base": 25000
+              }
+            ],
+            "icgTurb": [],
+            "temp": []
+          }
+        ]
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test requesting data in GeoJSON format",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "format": "geojson"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/geo+json"
+    },
+    "response_body": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [-94.7139, 39.2976]
+          },
+          "properties": {
+            "icaoId": "KMCI",
+            "dbPopTime": "2023-12-20T10:15:00Z",
+            "bulletinTime": "2023-12-20T10:00:00Z",
+            "issueTime": "2023-12-20T10:00:00Z",
+            "validTimeFrom": 1703066400,
+            "validTimeTo": 1703109600,
+            "rawTAF": "TAF KMCI 201000Z 2010/2112 32010KT P6SM SCT150 FM201600 34012G20KT P6SM FEW250",
+            "mostRecent": 1,
+            "remarks": "",
+            "elev": 1026,
+            "prior": 0,
+            "name": "KANSAS CITY INTL",
+            "fcsts": [
+              {
+                "timeFrom": 1703066400,
+                "timeTo": 1703109600,
+                "timeBec": 1703088000,
+                "fcstChange": "FM",
+                "probability": 0,
+                "wdir": 340,
+                "wspd": 12,
+                "wgst": 20,
+                "visib": "P6SM",
+                "clouds": [
+                  {
+                    "cover": "FEW",
+                    "base": 25000
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test requesting data in raw format",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "format": "raw"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "TAF KMCI 201000Z 2010/2112 32010KT P6SM SCT150 FM201600 34012G20KT P6SM FEW250",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test requesting data in XML format",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/xml"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "format": "xml"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<response>\n  <data>\n    <taf>\n      <icaoId>KMCI</icaoId>\n      <dbPopTime>2023-12-20T10:15:00Z</dbPopTime>\n      <bulletinTime>2023-12-20T10:00:00Z</bulletinTime>\n      <issueTime>2023-12-20T10:00:00Z</issueTime>\n      <validTimeFrom>1703066400</validTimeFrom>\n      <validTimeTo>1703109600</validTimeTo>\n      <rawTAF>TAF KMCI 201000Z 2010/2112 32010KT P6SM SCT150 FM201600 34012G20KT P6SM FEW250</rawTAF>\n      <mostRecent>1</mostRecent>\n      <remarks></remarks>\n      <lat>39.2976</lat>\n      <lon>-94.7139</lon>\n      <elev>1026</elev>\n      <prior>0</prior>\n      <name>KANSAS CITY INTL</name>\n      <fcsts>\n        <fcst>\n          <timeFrom>1703066400</timeFrom>\n          <timeTo>1703109600</timeTo>\n          <timeBec>1703088000</timeBec>\n          <fcstChange>FM</fcstChange>\n          <probability>0</probability>\n          <wdir>340</wdir>\n          <wspd>12</wspd>\n          <wgst>20</wgst>\n          <wshearHgt>0</wshearHgt>\n          <wshearDir>0</wshearDir>\n          <wshearSpd>0</wshearSpd>\n          <visib>P6SM</visib>\n          <altim>0</altim>\n          <vertVis>0</vertVis>\n          <wxString></wxString>\n          <notDecoded></notDecoded>\n          <clouds>\n            <cloud>\n              <cover>FEW</cover>\n              <base>25000</base>\n            </cloud>\n          </clouds>\n          <icgTurb></icgTurb>\n          <temp></temp>\n        </fcst>\n      </fcsts>\n    </taf>\n  </data>\n</response>",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test requesting data in IWXXM format",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/xml"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "format": "iwxxm"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<iwxxm:TAF xmlns:iwxxm=\"http://icao.int/iwxxm/3.0\" xmlns:gml=\"http://www.opengis.net/gml/3.2\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\" xsi:schemaLocation=\"http://icao.int/iwxxm/3.0 http://schemas.wmo.int/iwxxm/3.0/iwxxm.xsd\">\n  <iwxxm:issueTime>\n    <gml:TimeInstant gml:id=\"time-1703066400\">\n      <gml:timePosition>2023-12-20T10:00:00Z</gml:timePosition>\n    </gml:TimeInstant>\n  </iwxxm:issueTime>\n  <iwxxm:aerodrome>\n    <iwxxm:AerodromeType>\n      <iwxxm:designator>KMCI</iwxxm:designator>\n      <iwxxm:name>KANSAS CITY INTL</iwxxm:name>\n      <iwxxm:locationIndicatorICAO>KMCI</iwxxm:locationIndicatorICAO>\n    </iwxxm:AerodromeType>\n  </iwxxm:aerodrome>\n  <iwxxm:validTime>\n    <gml:TimePeriod gml:id=\"validTime\">\n      <gml:beginPosition>2023-12-20T10:00:00Z</gml:beginPosition>\n      <gml:endPosition>2023-12-20T22:00:00Z</gml:endPosition>\n    </gml:TimePeriod>\n  </iwxxm:validTime>\n  <!-- Additional IWXXM elements would appear here -->\n</iwxxm:TAF>",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with METAR data included",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "metar": "true"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "dbPopTime": "2023-12-20T10:15:00Z",
+        "bulletinTime": "2023-12-20T10:00:00Z",
+        "issueTime": "2023-12-20T10:00:00Z",
+        "validTimeFrom": 1703066400,
+        "validTimeTo": 1703109600,
+        "rawTAF": "TAF KMCI 201000Z 2010/2112 32010KT P6SM SCT150 FM201600 34012G20KT P6SM FEW250",
+        "mostRecent": 1,
+        "remarks": "",
+        "lat": 39.2976,
+        "lon": -94.7139,
+        "elev": 1026,
+        "prior": 0,
+        "name": "KANSAS CITY INTL",
+        "fcsts": [
+          {
+            "timeFrom": 1703066400,
+            "timeTo": 1703109600,
+            "timeBec": 1703088000,
+            "fcstChange": "FM",
+            "probability": 0,
+            "wdir": 340,
+            "wspd": 12,
+            "wgst": 20,
+            "wshearHgt": 0,
+            "wshearDir": 0,
+            "wshearSpd": 0,
+            "visib": "P6SM",
+            "altim": 0,
+            "vertVis": 0,
+            "wxString": "",
+            "notDecoded": "",
+            "clouds": [
+              {
+                "cover": "FEW",
+                "base": 25000
+              }
+            ],
+            "icgTurb": [],
+            "temp": []
+          }
+        ],
+        "metar": {
+          "icaoId": "KMCI",
+          "rawOb": "KMCI 201053Z 32012KT 10SM FEW150 09/03 A3002 RMK AO2 SLP166 T00890028",
+          "obsTime": "2023-12-20T10:53:00Z",
+          "temp": 9,
+          "dewp": 3,
+          "wdir": 320,
+          "wspd": 12,
+          "wgst": 0,
+          "visib": "10SM",
+          "altim": 30.02,
+          "slp": 1016.6,
+          "qcField": "",
+          "wxString": "",
+          "presTend": "",
+          "maxT": 0,
+          "minT": 0,
+          "maxT24": 0,
+          "minT24": 0,
+          "precip": 0,
+          "pcp3hr": 0,
+          "pcp6hr": 0,
+          "pcp24hr": 0,
+          "snow": 0,
+          "vertVis": 0,
+          "clouds": [
+            {
+              "cover": "FEW",
+              "base": 15000,
+              "type": ""
+            }
+          ]
+        }
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with time parameter set to issuance time",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "time": "issue"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "dbPopTime": "2023-12-20T10:15:00Z",
+        "bulletinTime": "2023-12-20T10:00:00Z",
+        "issueTime": "2023-12-20T10:00:00Z",
+        "validTimeFrom": 1703066400,
+        "validTimeTo": 1703109600,
+        "rawTAF": "TAF KMCI 201000Z 2010/2112 32010KT P6SM SCT150 FM201600 34012G20KT P6SM FEW250",
+        "mostRecent": 1,
+        "remarks": "",
+        "lat": 39.2976,
+        "lon": -94.7139,
+        "elev": 1026,
+        "prior": 0,
+        "name": "KANSAS CITY INTL",
+        "fcsts": [
+          {
+            "timeFrom": 1703066400,
+            "timeTo": 1703109600,
+            "timeBec": 1703088000,
+            "fcstChange": "FM",
+            "probability": 0,
+            "wdir": 340,
+            "wspd": 12,
+            "wgst": 20,
+            "wshearHgt": 0,
+            "wshearDir": 0,
+            "wshearSpd": 0,
+            "visib": "P6SM",
+            "altim": 0,
+            "vertVis": 0,
+            "wxString": "",
+            "notDecoded": "",
+            "clouds": [
+              {
+                "cover": "FEW",
+                "base": 25000
+              }
+            ],
+            "icgTurb": [],
+            "temp": []
+          }
+        ]
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with time parameter set to valid time",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "time": "valid"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "dbPopTime": "2023-12-20T10:15:00Z",
+        "bulletinTime": "2023-12-20T10:00:00Z",
+        "issueTime": "2023-12-20T10:00:00Z",
+        "validTimeFrom": 1703066400,
+        "validTimeTo": 1703109600,
+        "rawTAF": "TAF KMCI 201000Z 2010/2112 32010KT P6SM SCT150 FM201600 34012G20KT P6SM FEW250",
+        "mostRecent": 1,
+        "remarks": "",
+        "lat": 39.2976,
+        "lon": -94.7139,
+        "elev": 1026,
+        "prior": 0,
+        "name": "KANSAS CITY INTL",
+        "fcsts": [
+          {
+            "timeFrom": 1703066400,
+            "timeTo": 1703109600,
+            "timeBec": 1703088000,
+            "fcstChange": "FM",
+            "probability": 0,
+            "wdir": 340,
+            "wspd": 12,
+            "wgst": 20,
+            "wshearHgt": 0,
+            "wshearDir": 0,
+            "wshearSpd": 0,
+            "visib": "P6SM",
+            "altim": 0,
+            "vertVis": 0,
+            "wxString": "",
+            "notDecoded": "",
+            "clouds": [
+              {
+                "cover": "FEW",
+                "base": 25000
+              }
+            ],
+            "icgTurb": [],
+            "temp": []
+          }
+        ]
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with date parameter in string format",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "date": "202312200000"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "dbPopTime": "2023-12-20T00:15:00Z",
+        "bulletinTime": "2023-12-20T00:00:00Z",
+        "issueTime": "2023-12-20T00:00:00Z",
+        "validTimeFrom": 1703030400,
+        "validTimeTo": 1703073600,
+        "rawTAF": "TAF KMCI 200000Z 2000/2012 31012KT P6SM BKN120",
+        "mostRecent": 0,
+        "remarks": "",
+        "lat": 39.2976,
+        "lon": -94.7139,
+        "elev": 1026,
+        "prior": 0,
+        "name": "KANSAS CITY INTL",
+        "fcsts": [
+          {
+            "timeFrom": 1703030400,
+            "timeTo": 1703073600,
+            "timeBec": 0,
+            "fcstChange": "",
+            "probability": 0,
+            "wdir": 310,
+            "wspd": 12,
+            "wgst": 0,
+            "wshearHgt": 0,
+            "wshearDir": 0,
+            "wshearSpd": 0,
+            "visib": "P6SM",
+            "altim": 0,
+            "vertVis": 0,
+            "wxString": "",
+            "notDecoded": "",
+            "clouds": [
+              {
+                "cover": "BKN",
+                "base": 12000
+              }
+            ],
+            "icgTurb": [],
+            "temp": []
+          }
+        ]
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with date parameter in ISO format",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "date": "2023-12-20T00:00:00Z"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "dbPopTime": "2023-12-20T00:15:00Z",
+        "bulletinTime": "2023-12-20T00:00:00Z",
+        "issueTime": "2023-12-20T00:00:00Z",
+        "validTimeFrom": 1703030400,
+        "validTimeTo": 1703073600,
+        "rawTAF": "TAF KMCI 200000Z 2000/2012 31012KT P6SM BKN120",
+        "mostRecent": 0,
+        "remarks": "",
+        "lat": 39.2976,
+        "lon": -94.7139,
+        "elev": 1026,
+        "prior": 0,
+        "name": "KANSAS CITY INTL",
+        "fcsts": [
+          {
+            "timeFrom": 1703030400,
+            "timeTo": 1703073600,
+            "timeBec": 0,
+            "fcstChange": "",
+            "probability": 0,
+            "wdir": 310,
+            "wspd": 12,
+            "wgst": 0,
+            "wshearHgt": 0,
+            "wshearDir": 0,
+            "wshearSpd": 0,
+            "visib": "P6SM",
+            "altim": 0,
+            "vertVis": 0,
+            "wxString": "",
+            "notDecoded": "",
+            "clouds": [
+              {
+                "cover": "BKN",
+                "base": 12000
+              }
+            ],
+            "icgTurb": [],
+            "temp": []
+          }
+        ]
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with multiple query parameters",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI,KORD",
+      "format": "json",
+      "metar": "true",
+      "time": "valid"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "dbPopTime": "2023-12-20T10:15:00Z",
+        "bulletinTime": "2023-12-20T10:00:00Z",
+        "issueTime": "2023-12-20T10:00:00Z",
+        "validTimeFrom": 1703066400,
+        "validTimeTo": 1703109600,
+        "rawTAF": "TAF KMCI 201000Z 2010/2112 32010KT P6SM SCT150 FM201600 34012G20KT P6SM FEW250",
+        "mostRecent": 1,
+        "remarks": "",
+        "lat": 39.2976,
+        "lon": -94.7139,
+        "elev": 1026,
+        "prior": 0,
+        "name": "KANSAS CITY INTL",
+        "fcsts": [
+          {
+            "timeFrom": 1703066400,
+            "timeTo": 1703109600,
+            "timeBec": 1703088000,
+            "fcstChange": "FM",
+            "probability": 0,
+            "wdir": 340,
+            "wspd": 12,
+            "wgst": 20,
+            "wshearHgt": 0,
+            "wshearDir": 0,
+            "wshearSpd": 0,
+            "visib": "P6SM",
+            "altim": 0,
+            "vertVis": 0,
+            "wxString": "",
+            "notDecoded": "",
+            "clouds": [
+              {
+                "cover": "FEW",
+                "base": 25000
+              }
+            ],
+            "icgTurb": [],
+            "temp": []
+          }
+        ],
+        "metar": {
+          "icaoId": "KMCI",
+          "rawOb": "KMCI 201053Z 32012KT 10SM FEW150 09/03 A3002 RMK AO2 SLP166 T00890028",
+          "obsTime": "2023-12-20T10:53:00Z",
+          "temp": 9,
+          "dewp": 3,
+          "wdir": 320,
+          "wspd": 12,
+          "wgst": 0,
+          "visib": "10SM",
+          "altim": 30.02,
+          "slp": 1016.6,
+          "qcField": "",
+          "wxString": "",
+          "presTend": "",
+          "maxT": 0,
+          "minT": 0,
+          "maxT24": 0,
+          "minT24": 0,
+          "precip": 0,
+          "pcp3hr": 0,
+          "pcp6hr": 0,
+          "pcp24hr": 0,
+          "snow": 0,
+          "vertVis": 0,
+          "clouds": [
+            {
+              "cover": "FEW",
+              "base": 15000,
+              "type": ""
+            }
+          ]
+        }
+      },
+      {
+        "icaoId": "KORD",
+        "dbPopTime": "2023-12-20T10:15:00Z",
+        "bulletinTime": "2023-12-20T10:00:00Z",
+        "issueTime": "2023-12-20T10:00:00Z",
+        "validTimeFrom": 1703066400,
+        "validTimeTo": 1703109600,
+        "rawTAF": "TAF KORD 201000Z 2010/2112 30012KT P6SM FEW120 SCT250 TEMPO 2010/2014 5SM -SHRA",
+        "mostRecent": 1,
+        "remarks": "",
+        "lat": 41.9742,
+        "lon": -87.9073,
+        "elev": 668,
+        "prior": 0,
+        "name": "CHICAGO O'HARE INTL",
+        "fcsts": [
+          {
+            "timeFrom": 1703066400,
+            "timeTo": 1703109600,
+            "timeBec": 0,
+            "fcstChange": "",
+            "probability": 0,
+            "wdir": 300,
+            "wspd": 12,
+            "wgst": 0,
+            "wshearHgt": 0,
+            "wshearDir": 0,
+            "wshearSpd": 0,
+            "visib": "P6SM",
+            "altim": 0,
+            "vertVis": 0,
+            "wxString": "",
+            "notDecoded": "",
+            "clouds": [
+              {
+                "cover": "FEW",
+                "base": 12000
+              },
+              {
+                "cover": "SCT",
+                "base": 25000
+              }
+            ],
+            "icgTurb": [],
+            "temp": []
+          }
+        ],
+        "metar": {
+          "icaoId": "KORD",
+          "rawOb": "KORD 201051Z 29015KT 10SM FEW120 BKN250 07/01 A3004 RMK AO2 SLP173 T00670011",
+          "obsTime": "2023-12-20T10:51:00Z",
+          "temp": 7,
+          "dewp": 1,
+          "wdir": 290,
+          "wspd": 15,
+          "wgst": 0,
+          "visib": "10SM",
+          "altim": 30.04,
+          "slp": 1017.3,
+          "qcField": "",
+          "wxString": "",
+          "presTend": "",
+          "maxT": 0,
+          "minT": 0,
+          "maxT24": 0,
+          "minT24": 0,
+          "precip": 0,
+          "pcp3hr": 0,
+          "pcp6hr": 0,
+          "pcp24hr": 0,
+          "snow": 0,
+          "vertVis": 0,
+          "clouds": [
+            {
+              "cover": "FEW",
+              "base": 12000,
+              "type": ""
+            },
+            {
+              "cover": "BKN",
+              "base": 25000,
+              "type": ""
+            }
+          ]
+        }
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request without any required parameters",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Either 'ids' or 'bbox' parameter is required"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with invalid station IDs",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "INVALID1,INVALID2"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with invalid bounding box format",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,invalid"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid bounding box format. Expected format: min_lat,min_lon,max_lat,max_lon"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with invalid format parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "format": "invalid"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid format parameter. Valid values are: raw, json, geojson, xml, iwxxm"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with invalid metar parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "metar": "notboolean"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid metar parameter. Valid values are: true, false"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with invalid time parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "time": "invalid"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid time parameter. Valid values are: valid, issue"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with invalid date format",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "date": "invalid-date"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid date format. Expected format: YYYYMMDDHHMM or ISO 8601 format"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with out-of-range bounding box values",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "200,200,300,300"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid bounding box values. Latitude must be between -90 and 90, longitude must be between -180 and 180"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with invalid state prefix format",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "@INVALID"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid state identifier. State identifiers must be valid US state codes"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with empty query parameter values",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": ""
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Parameter 'ids' cannot be empty"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with a large number of station IDs",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI,KORD,KBOS,KATL,KJFK,KLAX,KSFO,KDEN,KDFW,KIAH,KMIA,KPHX,KLAS,KMSP,KBNA,KCLT,KPHL,KSEA,KDCA,KMEM"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "dbPopTime": "2023-12-20T10:15:00Z",
+        "bulletinTime": "2023-12-20T10:00:00Z",
+        "issueTime": "2023-12-20T10:00:00Z",
+        "validTimeFrom": 1703066400,
+        "validTimeTo": 1703109600,
+        "rawTAF": "TAF KMCI 201000Z 2010/2112 32010KT P6SM SCT150 FM201600 34012G20KT P6SM FEW250",
+        "mostRecent": 1,
+        "remarks": "",
+        "lat": 39.2976,
+        "lon": -94.7139,
+        "elev": 1026,
+        "prior": 0,
+        "name": "KANSAS CITY INTL",
+        "fcsts": [
+          {
+            "timeFrom": 1703066400,
+            "timeTo": 1703109600,
+            "timeBec": 1703088000,
+            "fcstChange": "FM",
+            "probability": 0,
+            "wdir": 340,
+            "wspd": 12,
+            "wgst": 20,
+            "wshearHgt": 0,
+            "wshearDir": 0,
+            "wshearSpd": 0,
+            "visib": "P6SM",
+            "altim": 0,
+            "vertVis": 0,
+            "wxString": "",
+            "notDecoded": "",
+            "clouds": [
+              {
+                "cover": "FEW",
+                "base": 25000
+              }
+            ],
+            "icgTurb": [],
+            "temp": []
+          }
+        ]
+      },
+      {
+        "icaoId": "KORD",
+        "dbPopTime": "2023-12-20T10:15:00Z",
+        "bulletinTime": "2023-12-20T10:00:00Z",
+        "issueTime": "2023-12-20T10:00:00Z",
+        "validTimeFrom": 1703066400,
+        "validTimeTo": 1703109600,
+        "rawTAF": "TAF KORD 201000Z 2010/2112 30012KT P6SM FEW120 SCT250 TEMPO 2010/2014 5SM -SHRA",
+        "mostRecent": 1,
+        "remarks": "",
+        "lat": 41.9742,
+        "lon": -87.9073,
+        "elev": 668,
+        "prior": 0,
+        "name": "CHICAGO O'HARE INTL",
+        "fcsts": [
+          {
+            "timeFrom": 1703066400,
+            "timeTo": 1703109600,
+            "timeBec": 0,
+            "fcstChange": "",
+            "probability": 0,
+            "wdir": 300,
+            "wspd": 12,
+            "wgst": 0,
+            "wshearHgt": 0,
+            "wshearDir": 0,
+            "wshearSpd": 0,
+            "visib": "P6SM",
+            "altim": 0,
+            "vertVis": 0,
+            "wxString": "",
+            "notDecoded": "",
+            "clouds": [
+              {
+                "cover": "FEW",
+                "base": 12000
+              },
+              {
+                "cover": "SCT",
+                "base": 25000
+              }
+            ],
+            "icgTurb": [],
+            "temp": []
+          }
+        ]
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with Content-Type set to application/xml for XML format",
+    "request_header": {
+      "Content-Type": "application/xml",
+      "Accept": "application/xml"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "format": "xml"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<response>\n  <data>\n    <taf>\n      <icaoId>KMCI</icaoId>\n      <dbPopTime>2023-12-20T10:15:00Z</dbPopTime>\n      <bulletinTime>2023-12-20T10:00:00Z</bulletinTime>\n      <issueTime>2023-12-20T10:00:00Z</issueTime>\n      <validTimeFrom>1703066400</validTimeFrom>\n      <validTimeTo>1703109600</validTimeTo>\n      <rawTAF>TAF KMCI 201000Z 2010/2112 32010KT P6SM SCT150 FM201600 34012G20KT P6SM FEW250</rawTAF>\n      <mostRecent>1</mostRecent>\n      <remarks></remarks>\n      <lat>39.2976</lat>\n      <lon>-94.7139</lon>\n      <elev>1026</elev>\n      <prior>0</prior>\n      <name>KANSAS CITY INTL</name>\n      <fcsts>\n        <fcst>\n          <timeFrom>1703066400</timeFrom>\n          <timeTo>1703109600</timeTo>\n          <timeBec>1703088000</timeBec>\n          <fcstChange>FM</fcstChange>\n          <probability>0</probability>\n          <wdir>340</wdir>\n          <wspd>12</wspd>\n          <wgst>20</wgst>\n          <wshearHgt>0</wshearHgt>\n          <wshearDir>0</wshearDir>\n          <wshearSpd>0</wshearSpd>\n          <visib>P6SM</visib>\n          <altim>0</altim>\n          <vertVis>0</vertVis>\n          <wxString></wxString>\n          <notDecoded></notDecoded>\n          <clouds>\n            <cloud>\n              <cover>FEW</cover>\n              <base>25000</base>\n            </cloud>\n          </clouds>\n          <icgTurb></icgTurb>\n          <temp></temp>\n        </fcst>\n      </fcsts>\n    </taf>\n  </data>\n</response>",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with Accept header for JSON format",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "dbPopTime": "2023-12-20T10:15:00Z",
+        "bulletinTime": "2023-12-20T10:00:00Z",
+        "issueTime": "2023-12-20T10:00:00Z",
+        "validTimeFrom": 1703066400,
+        "validTimeTo": 1703109600,
+        "rawTAF": "TAF KMCI 201000Z 2010/2112 32010KT P6SM SCT150 FM201600 34012G20KT P6SM FEW250",
+        "mostRecent": 1,
+        "remarks": "",
+        "lat": 39.2976,
+        "lon": -94.7139,
+        "elev": 1026,
+        "prior": 0,
+        "name": "KANSAS CITY INTL",
+        "fcsts": [
+          {
+            "timeFrom": 1703066400,
+            "timeTo": 1703109600,
+            "timeBec": 1703088000,
+            "fcstChange": "FM",
+            "probability": 0,
+            "wdir": 340,
+            "wspd": 12,
+            "wgst": 20,
+            "wshearHgt": 0,
+            "wshearDir": 0,
+            "wshearSpd": 0,
+            "visib": "P6SM",
+            "altim": 0,
+            "vertVis": 0,
+            "wxString": "",
+            "notDecoded": "",
+            "clouds": [
+              {
+                "cover": "FEW",
+                "base": 25000
+              }
+            ],
+            "icgTurb": [],
+            "temp": []
+          }
+        ]
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with negative bounding box values",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "-45,-100,-40,-95"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [],
+    "expected_status_code": 200
+  }
+]
