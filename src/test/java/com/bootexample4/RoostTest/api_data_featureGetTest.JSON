@@ -1,0 +1,309 @@
+[
+  {
+    "description": "Test a successful request with no parameters (using default values)",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {},
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test a valid request with proper bounding box parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {},
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test a valid request with format=json parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {},
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test a valid request with format=geojson parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "geojson"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/geo+json"
+    },
+    "response_body": {},
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test a valid request with format=raw parameter (default value)",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "raw"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": {},
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test a valid request with both bbox and format parameters",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85",
+      "format": "geojson"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/geo+json"
+    },
+    "response_body": {},
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with invalid format parameter value not in the enum list",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "xml"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid format parameter. Allowed values are: raw, json, geojson"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with malformed bounding box parameter (missing coordinate)",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid bounding box format. Expected format: min_lat,min_lon,max_lat,max_lon"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with bounding box values out of possible coordinate ranges",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "200,-90,45,-85"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid coordinate range in bounding box. Latitude must be between -90 and 90"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with non-numeric values in bounding box",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "abc,-90,45,-85"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid coordinate format. Coordinates must be numeric values"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with empty bounding box parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": ""
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Empty bounding box parameter provided"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with illogical bounding box (min lat > max lat)",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "45,-90,40,-85"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Illogical bounding box: minimum latitude must be less than maximum latitude"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with illogical bounding box (min lon > max lon)",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-80,45,-85"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Illogical bounding box: minimum longitude must be less than maximum longitude"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with Accept header for JSON",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {},
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with Accept header for GeoJSON",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/geo+json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/geo+json"
+    },
+    "response_body": {},
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test that format parameter takes precedence over Accept header",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "geojson"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/geo+json"
+    },
+    "response_body": {},
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with extremely large bounding box (global coverage)",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "-90,-180,90,180"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {},
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with very small bounding box (point-like area)",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "41.8781,-87.6298,41.8782,-87.6297"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {},
+    "expected_status_code": 200
+  }
+]

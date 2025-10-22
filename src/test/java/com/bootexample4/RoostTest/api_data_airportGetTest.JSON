@@ -1,0 +1,733 @@
+[
+  {
+    "description": "Test retrieving information for a single airport using ICAO ID",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "iataId": "MCI",
+        "faaId": "MCI",
+        "name": "Kansas City International Airport",
+        "state": "MO",
+        "country": "US",
+        "source": "FAA",
+        "type": "AIRPORT",
+        "lat": "39.2976",
+        "lon": "-94.7139",
+        "elev": "1026",
+        "magdec": "0.0",
+        "owner": "KANSAS CITY",
+        "runways": []
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving information for multiple airports using comma-separated ICAO IDs",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI,KORD,KBOS"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "iataId": "MCI",
+        "faaId": "MCI",
+        "name": "Kansas City International Airport",
+        "state": "MO",
+        "country": "US",
+        "source": "FAA",
+        "type": "AIRPORT",
+        "lat": "39.2976",
+        "lon": "-94.7139",
+        "elev": "1026",
+        "magdec": "0.0",
+        "owner": "KANSAS CITY",
+        "runways": []
+      },
+      {
+        "icaoId": "KORD",
+        "iataId": "ORD",
+        "faaId": "ORD",
+        "name": "O'Hare International Airport",
+        "state": "IL",
+        "country": "US",
+        "source": "FAA",
+        "type": "AIRPORT",
+        "lat": "41.9786",
+        "lon": "-87.9048",
+        "elev": "672",
+        "magdec": "0.0",
+        "owner": "CITY OF CHICAGO",
+        "runways": []
+      },
+      {
+        "icaoId": "KBOS",
+        "iataId": "BOS",
+        "faaId": "BOS",
+        "name": "Boston Logan International Airport",
+        "state": "MA",
+        "country": "US",
+        "source": "FAA",
+        "type": "AIRPORT",
+        "lat": "42.3643",
+        "lon": "-71.0052",
+        "elev": "19",
+        "magdec": "0.0",
+        "owner": "MASSACHUSETTS PORT AUTHORITY",
+        "runways": []
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving airports filtered by state using @STATE format",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "@WA"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KSEA",
+        "iataId": "SEA",
+        "faaId": "SEA",
+        "name": "Seattle-Tacoma International Airport",
+        "state": "WA",
+        "country": "US",
+        "source": "FAA",
+        "type": "AIRPORT",
+        "lat": "47.4499",
+        "lon": "-122.3117",
+        "elev": "432",
+        "magdec": "0.0",
+        "owner": "PORT OF SEATTLE",
+        "runways": []
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving airports within a geographic bounding box",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KORD",
+        "iataId": "ORD",
+        "faaId": "ORD",
+        "name": "O'Hare International Airport",
+        "state": "IL",
+        "country": "US",
+        "source": "FAA",
+        "type": "AIRPORT",
+        "lat": "41.9786",
+        "lon": "-87.9048",
+        "elev": "672",
+        "magdec": "0.0",
+        "owner": "CITY OF CHICAGO",
+        "runways": []
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving airport with JSON format parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "iataId": "MCI",
+        "faaId": "MCI",
+        "name": "Kansas City International Airport",
+        "state": "MO",
+        "country": "US",
+        "source": "FAA",
+        "type": "AIRPORT",
+        "lat": "39.2976",
+        "lon": "-94.7139",
+        "elev": "1026",
+        "magdec": "0.0",
+        "owner": "KANSAS CITY",
+        "runways": []
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving airport with GeoJSON format parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "format": "geojson"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [-94.7139, 39.2976]
+          },
+          "properties": {
+            "icaoId": "KMCI",
+            "iataId": "MCI",
+            "faaId": "MCI",
+            "name": "Kansas City International Airport",
+            "state": "MO",
+            "country": "US",
+            "source": "FAA",
+            "type": "AIRPORT",
+            "elev": "1026",
+            "magdec": "0.0",
+            "owner": "KANSAS CITY",
+            "runways": []
+          }
+        }
+      ]
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test default format (decoded) when format parameter is omitted",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "iataId": "MCI",
+        "faaId": "MCI",
+        "name": "Kansas City International Airport",
+        "state": "MO",
+        "country": "US",
+        "source": "FAA",
+        "type": "AIRPORT",
+        "lat": "39.2976",
+        "lon": "-94.7139",
+        "elev": "1026",
+        "magdec": "0.0",
+        "owner": "KANSAS CITY",
+        "runways": []
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test API behavior when no query parameters are provided",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Either 'ids' or 'bbox' query parameter is required"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API behavior with non-existent airport ID",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "XXXX"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test API behavior with incorrectly formatted state filter (missing @ prefix)",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "WA"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test API behavior with non-numeric values in bounding box",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,text,-85"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid bounding box format. Expected format: min_lat,min_lon,max_lat,max_lon"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API behavior with too few values in bounding box",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid bounding box format. Expected format: min_lat,min_lon,max_lat,max_lon"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API behavior with too many values in bounding box",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85,50"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid bounding box format. Expected format: min_lat,min_lon,max_lat,max_lon"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API behavior with invalid format parameter value",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "format": "xml"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid format parameter. Allowed values: decoded, json, geojson"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API behavior with empty ids parameter value",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": ""
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Empty 'ids' parameter is not allowed"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API behavior with empty bbox parameter value",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": ""
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Empty 'bbox' parameter is not allowed"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API behavior with multiple parameters combined (ids and format)",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI,KORD",
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "iataId": "MCI",
+        "faaId": "MCI",
+        "name": "Kansas City International Airport",
+        "state": "MO",
+        "country": "US",
+        "source": "FAA",
+        "type": "AIRPORT",
+        "lat": "39.2976",
+        "lon": "-94.7139",
+        "elev": "1026",
+        "magdec": "0.0",
+        "owner": "KANSAS CITY",
+        "runways": []
+      },
+      {
+        "icaoId": "KORD",
+        "iataId": "ORD",
+        "faaId": "ORD",
+        "name": "O'Hare International Airport",
+        "state": "IL",
+        "country": "US",
+        "source": "FAA",
+        "type": "AIRPORT",
+        "lat": "41.9786",
+        "lon": "-87.9048",
+        "elev": "672",
+        "magdec": "0.0",
+        "owner": "CITY OF CHICAGO",
+        "runways": []
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test API behavior with potentially conflicting parameters (ids and bbox)",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "bbox": "40,-90,45,-85"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "iataId": "MCI",
+        "faaId": "MCI",
+        "name": "Kansas City International Airport",
+        "state": "MO",
+        "country": "US",
+        "source": "FAA",
+        "type": "AIRPORT",
+        "lat": "39.2976",
+        "lon": "-94.7139",
+        "elev": "1026",
+        "magdec": "0.0",
+        "owner": "KANSAS CITY",
+        "runways": []
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test API behavior with invalid geographic coordinates (latitude > 90)",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "95,-90,100,-85"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid latitude value. Must be between -90 and 90 degrees"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API behavior with invalid geographic coordinates (longitude < -180)",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-200,45,-190"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid longitude value. Must be between -180 and 180 degrees"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test if airport ID lookup is case-insensitive",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "kmci"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "iataId": "MCI",
+        "faaId": "MCI",
+        "name": "Kansas City International Airport",
+        "state": "MO",
+        "country": "US",
+        "source": "FAA",
+        "type": "AIRPORT",
+        "lat": "39.2976",
+        "lon": "-94.7139",
+        "elev": "1026",
+        "magdec": "0.0",
+        "owner": "KANSAS CITY",
+        "runways": []
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test API behavior with spaces in IDs parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI, KORD"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "iataId": "MCI",
+        "faaId": "MCI",
+        "name": "Kansas City International Airport",
+        "state": "MO",
+        "country": "US",
+        "source": "FAA",
+        "type": "AIRPORT",
+        "lat": "39.2976",
+        "lon": "-94.7139",
+        "elev": "1026",
+        "magdec": "0.0",
+        "owner": "KANSAS CITY",
+        "runways": []
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test API behavior with invalid characters in IDs parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI#KORD"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid characters in 'ids' parameter"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API performance with a large number of airport IDs",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI,KORD,KBOS,KLAX,KJFK,KDEN,KSFO,KATL,KPHL,KLAS,KMIA,KPHX,KSEA,KMSP,KDTW,KBWI,KDCA,KIAD,KSLC,KMCO,KHOU,KMDW,KSDF,KBNA,KCVG,KRDU,KOAK,KPDX,KCLE,KSTL,KPIT,KCMH,KMKE,KBUF,KTPA,KBUR,KONT,KSAN,KSNA,KSAT,KIND,KCHS,KTUS,KMSY,KBDL,KPBI,KLGB,KABQ,KCAK"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": "Array containing 49 airport objects",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test API behavior with special characters for SQL injection prevention",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI;DROP TABLE"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid characters in 'ids' parameter"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test bounding box with min coordinates larger than max coordinates",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "45,-85,40,-90"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid bounding box: min coordinates must be less than max coordinates"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API with XML content type in request header",
+    "request_header": {
+      "Content-Type": "application/xml"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "iataId": "MCI",
+        "faaId": "MCI",
+        "name": "Kansas City International Airport",
+        "state": "MO",
+        "country": "US",
+        "source": "FAA",
+        "type": "AIRPORT",
+        "lat": "39.2976",
+        "lon": "-94.7139",
+        "elev": "1026",
+        "magdec": "0.0",
+        "owner": "KANSAS CITY",
+        "runways": []
+      }
+    ],
+    "expected_status_code": 200
+  }
+]

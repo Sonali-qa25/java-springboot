@@ -1,0 +1,336 @@
+[
+  {
+    "description": "Test valid request with aknorth region parameter",
+    "request_header": {
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "aknorth"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Area forecast for Northern Alaska region",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test valid request with akpanhandle region parameter",
+    "request_header": {
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "akpanhandle"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Area forecast for Alaska Panhandle region",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with missing required region parameter",
+    "request_header": {
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Missing required parameter: region"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with invalid region value not in enum list",
+    "request_header": {
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "invalid"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid region parameter. Must be one of: aknorth, akcentral, akaleutian, aksouth, aksouthwest, aksoutheast, akpanhandle"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with empty region parameter value",
+    "request_header": {
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": ""
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Empty region parameter. Must be one of: aknorth, akcentral, akaleutian, aksouth, aksouthwest, aksoutheast, akpanhandle"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with valid aksouth region parameter and explicit text/plain Accept header",
+    "request_header": {
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "aksouth"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Area forecast for Southern Alaska region",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test error response with explicit application/json Accept header",
+    "request_header": {
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "invalid"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid region parameter. Must be one of: aknorth, akcentral, akaleutian, aksouth, aksouthwest, aksoutheast, akpanhandle"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test error response with explicit application/xml Accept header",
+    "request_header": {
+      "Accept": "application/xml"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "invalid"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": "<error><status>error</status><message>Invalid region parameter. Must be one of: aknorth, akcentral, akaleutian, aksouth, aksouthwest, aksoutheast, akpanhandle</message></error>",
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test case insensitive region parameter (mixed case)",
+    "request_header": {
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "AkNoRtH"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Area forecast for Northern Alaska region",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with multiple region parameters",
+    "request_header": {
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": ["aknorth", "aksouth"]
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Multiple region parameters provided. Exactly one region parameter is required."
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with extra query parameters beyond what's specified",
+    "request_header": {
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "aksoutheast",
+      "format": "detailed"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Area forecast for Southeast Alaska region",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with special characters in region parameter",
+    "request_header": {
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "ak north"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid region parameter. Must be one of: aknorth, akcentral, akaleutian, aksouth, aksouthwest, aksoutheast, akpanhandle"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test valid request with akcentral region parameter",
+    "request_header": {
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "akcentral"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Area forecast for Central Alaska region",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test valid request with akaleutian region parameter",
+    "request_header": {
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "akaleutian"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Area forecast for Aleutian Islands region",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test valid request with aksouthwest region parameter",
+    "request_header": {
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "aksouthwest"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Area forecast for Southwest Alaska region",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test numeric value for region parameter",
+    "request_header": {
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "123"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid region parameter. Must be one of: aknorth, akcentral, akaleutian, aksouth, aksouthwest, aksoutheast, akpanhandle"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test unsupported HTTP method (POST)",
+    "request_header": {
+      "Accept": "application/json",
+      "Content-Type": "application/json"
+    },
+    "request_body": {
+      "region": "aknorth"
+    },
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "HTTP method POST not supported for this endpoint"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test malformed URL path",
+    "request_header": {
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "aknorth"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Resource not found"
+    },
+    "expected_status_code": 404
+  },
+  {
+    "description": "Test request with extremely long region parameter value",
+    "request_header": {
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "aknorthaknorthaknorthaknorthaknorthaknorthaknorthaknorthaknorthaknorth"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid region parameter. Must be one of: aknorth, akcentral, akaleutian, aksouth, aksouthwest, aksoutheast, akpanhandle"
+    },
+    "expected_status_code": 400
+  }
+]

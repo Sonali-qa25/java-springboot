@@ -1,0 +1,844 @@
+[
+  {
+    "description": "Test retrieving METAR data for a single station ID",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "receiptTime": "2023-12-20T12:00:00Z",
+        "obsTime": 1703073600,
+        "reportTime": "2023-12-20T12:00:00Z",
+        "temp": 15.0,
+        "dewp": 10.0,
+        "wdir": { "degrees": 180 },
+        "wspd": 10,
+        "wgst": 15,
+        "visib": { "miles": 10 },
+        "altim": 29.92,
+        "slp": 1013.2,
+        "wxString": "FEW CLOUDS",
+        "clouds": [
+          {
+            "cover": "FEW",
+            "base": 3000
+          }
+        ],
+        "rawOb": "KMCI 201200Z 18010G15KT 10SM FEW030 15/10 A2992 RMK AO2",
+        "lat": 39.2976,
+        "lon": -94.7139,
+        "elev": 1026,
+        "name": "Kansas City International Airport",
+        "fltCat": "VFR"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving METAR data for multiple station IDs",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI,KORD,KBOS"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "receiptTime": "2023-12-20T12:00:00Z",
+        "obsTime": 1703073600,
+        "reportTime": "2023-12-20T12:00:00Z",
+        "temp": 15.0,
+        "dewp": 10.0,
+        "rawOb": "KMCI 201200Z 18010G15KT 10SM FEW030 15/10 A2992 RMK AO2"
+      },
+      {
+        "icaoId": "KORD",
+        "receiptTime": "2023-12-20T12:00:00Z",
+        "obsTime": 1703073600,
+        "reportTime": "2023-12-20T12:00:00Z",
+        "temp": 8.0,
+        "dewp": 2.0,
+        "rawOb": "KORD 201200Z 27008KT 15SM BKN050 08/02 A3001 RMK AO2"
+      },
+      {
+        "icaoId": "KBOS",
+        "receiptTime": "2023-12-20T12:00:00Z",
+        "obsTime": 1703073600,
+        "reportTime": "2023-12-20T12:00:00Z",
+        "temp": 5.0,
+        "dewp": -1.0,
+        "rawOb": "KBOS 201200Z 29012KT 20SM SCT080 05/M01 A3015 RMK AO2"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving METAR data for stations in a specific state",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "@WA"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KSEA",
+        "receiptTime": "2023-12-20T12:00:00Z",
+        "obsTime": 1703073600,
+        "reportTime": "2023-12-20T12:00:00Z",
+        "rawOb": "KSEA 201200Z 25012KT 5SM -RA BKN030 OVC050 12/10 A2986 RMK AO2"
+      },
+      {
+        "icaoId": "KGEG",
+        "receiptTime": "2023-12-20T12:00:00Z",
+        "obsTime": 1703073600,
+        "reportTime": "2023-12-20T12:00:00Z",
+        "rawOb": "KGEG 201200Z 22008KT 10SM BKN100 08/03 A2990 RMK AO2"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving METAR data for stations within a bounding box",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMDW",
+        "receiptTime": "2023-12-20T12:00:00Z",
+        "obsTime": 1703073600,
+        "reportTime": "2023-12-20T12:00:00Z",
+        "lat": 41.7861,
+        "lon": -87.7525,
+        "rawOb": "KMDW 201200Z 28010KT 15SM SCT080 07/01 A3002 RMK AO2"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving METAR data in raw format",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "format": "raw"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "KMCI 201200Z 18010G15KT 10SM FEW030 15/10 A2992 RMK AO2",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving METAR data in JSON format",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "receiptTime": "2023-12-20T12:00:00Z",
+        "obsTime": 1703073600,
+        "reportTime": "2023-12-20T12:00:00Z",
+        "temp": 15.0,
+        "dewp": 10.0,
+        "wdir": { "degrees": 180 },
+        "wspd": 10,
+        "wgst": 15,
+        "visib": { "miles": 10 },
+        "altim": 29.92,
+        "slp": 1013.2,
+        "wxString": "FEW CLOUDS",
+        "clouds": [
+          {
+            "cover": "FEW",
+            "base": 3000
+          }
+        ],
+        "rawOb": "KMCI 201200Z 18010G15KT 10SM FEW030 15/10 A2992 RMK AO2",
+        "lat": 39.2976,
+        "lon": -94.7139,
+        "elev": 1026,
+        "name": "Kansas City International Airport",
+        "fltCat": "VFR"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving METAR data in GeoJSON format",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "format": "geojson"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/geo+json"
+    },
+    "response_body": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [-94.7139, 39.2976]
+          },
+          "properties": {
+            "icaoId": "KMCI",
+            "receiptTime": "2023-12-20T12:00:00Z",
+            "obsTime": 1703073600,
+            "reportTime": "2023-12-20T12:00:00Z",
+            "temp": 15.0,
+            "dewp": 10.0,
+            "rawOb": "KMCI 201200Z 18010G15KT 10SM FEW030 15/10 A2992 RMK AO2"
+          }
+        }
+      ]
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving METAR data in XML format",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/xml"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "format": "xml"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<response>\n  <data>\n    <METAR>\n      <icaoId>KMCI</icaoId>\n      <receiptTime>2023-12-20T12:00:00Z</receiptTime>\n      <obsTime>1703073600</obsTime>\n      <reportTime>2023-12-20T12:00:00Z</reportTime>\n      <temp>15.0</temp>\n      <dewp>10.0</dewp>\n      <rawOb>KMCI 201200Z 18010G15KT 10SM FEW030 15/10 A2992 RMK AO2</rawOb>\n    </METAR>\n  </data>\n</response>",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving METAR data in IWXXM format",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "format": "iwxxm"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<iwxxm:METAR xmlns:iwxxm=\"http://icao.int/iwxxm/3.0\" xmlns:xsi=\"http://www.w3.org/2001/XMLSchema-instance\">\n  <iwxxm:observation>\n    <iwxxm:MeteorologicalAerodromeObservation>\n      <iwxxm:airTemperature uom=\"degC\">15.0</iwxxm:airTemperature>\n      <iwxxm:dewpointTemperature uom=\"degC\">10.0</iwxxm:dewpointTemperature>\n      <iwxxm:qnh uom=\"hPa\">1013.2</iwxxm:qnh>\n    </iwxxm:MeteorologicalAerodromeObservation>\n  </iwxxm:observation>\n</iwxxm:METAR>",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving METAR data in decoded format",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "format": "decoded"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "receiptTime": "2023-12-20T12:00:00Z",
+        "obsTime": 1703073600,
+        "reportTime": "2023-12-20T12:00:00Z",
+        "temp": 15.0,
+        "dewp": 10.0,
+        "wdir": { "degrees": 180, "text": "South" },
+        "wspd": 10,
+        "wgst": 15,
+        "visib": { "miles": 10, "meters": 16093 },
+        "altim": 29.92,
+        "slp": 1013.2,
+        "wxString": "FEW CLOUDS",
+        "clouds": [
+          {
+            "cover": "FEW",
+            "base": 3000,
+            "text": "Few clouds at 3000 feet"
+          }
+        ],
+        "decodedText": "On December 20 at 12:00 UTC, Kansas City International Airport (KMCI) reported: Wind from the south (180°) at 10 knots gusting to 15 knots; Visibility 10 miles; Few clouds at 3000 feet; Temperature 15°C, Dewpoint 10°C; Altimeter 29.92 inches of mercury (1013.2 hPa).",
+        "rawOb": "KMCI 201200Z 18010G15KT 10SM FEW030 15/10 A2992 RMK AO2"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving METAR data with TAF information included",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "taf": "true"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "receiptTime": "2023-12-20T12:00:00Z",
+        "obsTime": 1703073600,
+        "reportTime": "2023-12-20T12:00:00Z",
+        "temp": 15.0,
+        "dewp": 10.0,
+        "rawOb": "KMCI 201200Z 18010G15KT 10SM FEW030 15/10 A2992 RMK AO2",
+        "taf": {
+          "icaoId": "KMCI",
+          "receiptTime": "2023-12-20T11:00:00Z",
+          "bulletinTime": "2023-12-20T11:00:00Z",
+          "validTimeFrom": "2023-12-20T12:00:00Z",
+          "validTimeTo": "2023-12-21T12:00:00Z",
+          "rawTAF": "TAF KMCI 201100Z 2012/2112 18010KT P6SM SCT040 FM201600 17012G20KT P6SM BKN050 FM210000 20008KT P6SM BKN060 FM210400 24006KT P6SM SCT080"
+        }
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving METAR data with custom historical hours",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "hours": "3"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "receiptTime": "2023-12-20T12:00:00Z",
+        "obsTime": 1703073600,
+        "reportTime": "2023-12-20T12:00:00Z",
+        "rawOb": "KMCI 201200Z 18010G15KT 10SM FEW030 15/10 A2992 RMK AO2"
+      },
+      {
+        "icaoId": "KMCI",
+        "receiptTime": "2023-12-20T11:00:00Z",
+        "obsTime": 1703070000,
+        "reportTime": "2023-12-20T11:00:00Z",
+        "rawOb": "KMCI 201100Z 18009KT 10SM FEW035 14/10 A2993 RMK AO2"
+      },
+      {
+        "icaoId": "KMCI",
+        "receiptTime": "2023-12-20T10:00:00Z",
+        "obsTime": 1703066400,
+        "reportTime": "2023-12-20T10:00:00Z",
+        "rawOb": "KMCI 201000Z 19008KT 10SM CLR 14/11 A2994 RMK AO2"
+      },
+      {
+        "icaoId": "KMCI",
+        "receiptTime": "2023-12-20T09:00:00Z",
+        "obsTime": 1703062800,
+        "reportTime": "2023-12-20T09:00:00Z",
+        "rawOb": "KMCI 200900Z 19007KT 10SM CLR 14/11 A2995 RMK AO2"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving METAR data for a specific date using date string format",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "date": "202312200000"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "receiptTime": "2023-12-20T00:00:00Z",
+        "obsTime": 1703030400,
+        "reportTime": "2023-12-20T00:00:00Z",
+        "rawOb": "KMCI 200000Z 19010KT 10SM CLR 16/12 A3000 RMK AO2"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving METAR data for a specific date using ISO date format",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "date": "2023-12-20T00:00:00Z"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "receiptTime": "2023-12-20T00:00:00Z",
+        "obsTime": 1703030400,
+        "reportTime": "2023-12-20T00:00:00Z",
+        "rawOb": "KMCI 200000Z 19010KT 10SM CLR 16/12 A3000 RMK AO2"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test API behavior when both ids and bbox parameters are missing",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Missing required parameter: either 'ids' or 'bbox' must be specified"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API behavior with an invalid station ID",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "INVALID"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test API behavior with an invalid bbox parameter format",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid bbox format: must be 'minLat,minLon,maxLat,maxLon'"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API behavior with out-of-range bbox values",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "100,-200,101,-190"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid bbox values: latitude must be between -90 and 90, longitude must be between -180 and 180"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API behavior with an invalid format parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "format": "pdf"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid format parameter: must be one of 'raw', 'decoded', 'json', 'geojson', 'xml', 'iwxxm'"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API behavior with an invalid hours parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "hours": "abc"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid hours parameter: must be a number"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API behavior with a negative hours parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "hours": "-5"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid hours parameter: must be positive"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API behavior with an invalid date format",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "date": "2023/12/20"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid date format: must be 'YYYYMMDDhhmm' or ISO 8601 format"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API behavior with an invalid taf parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "taf": "yes"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid taf parameter: must be 'true' or 'false'"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API with multiple valid parameters combined",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "format": "json",
+      "hours": "2",
+      "taf": "true"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "receiptTime": "2023-12-20T12:00:00Z",
+        "obsTime": 1703073600,
+        "reportTime": "2023-12-20T12:00:00Z",
+        "rawOb": "KMCI 201200Z 18010G15KT 10SM FEW030 15/10 A2992 RMK AO2",
+        "taf": {
+          "icaoId": "KMCI",
+          "rawTAF": "TAF KMCI 201100Z 2012/2112 18010KT P6SM SCT040 FM201600 17012G20KT P6SM BKN050 FM210000 20008KT P6SM BKN060 FM210400 24006KT P6SM SCT080"
+        }
+      },
+      {
+        "icaoId": "KMCI",
+        "receiptTime": "2023-12-20T11:00:00Z",
+        "obsTime": 1703070000,
+        "reportTime": "2023-12-20T11:00:00Z",
+        "rawOb": "KMCI 201100Z 18009KT 10SM FEW035 14/10 A2993 RMK AO2",
+        "taf": {
+          "icaoId": "KMCI",
+          "rawTAF": "TAF KMCI 201100Z 2012/2112 18010KT P6SM SCT040 FM201600 17012G20KT P6SM BKN050 FM210000 20008KT P6SM BKN060 FM210400 24006KT P6SM SCT080"
+        }
+      },
+      {
+        "icaoId": "KMCI",
+        "receiptTime": "2023-12-20T10:00:00Z",
+        "obsTime": 1703066400,
+        "reportTime": "2023-12-20T10:00:00Z",
+        "rawOb": "KMCI 201000Z 19008KT 10SM CLR 14/11 A2994 RMK AO2",
+        "taf": {
+          "icaoId": "KMCI",
+          "rawTAF": "TAF KMCI 201000Z 2010/2110 19010KT P6SM SCT040 FM201500 17012G20KT P6SM BKN050 FM202300 20008KT P6SM BKN060 FM210300 24006KT P6SM SCT080"
+        }
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test API behavior with a very long list of station IDs",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI,KORD,KBOS,KLAX,KSEA,KDEN,KATL,KDFW,KJFK,KLAS,KMIA,KPHX,KSFO,KDCA,KIAH,KMSP,KBWI,KSLC,KPDX,KDET,KDTW,KCLT,KMCO,KBNA,KCVG,KRDU,KPIT,KPHL,KCLE,KCMH,KSTL,KIND,KMKE,KOMA,KFLL,KOAK,KSAN,KAUS,KMSY,KBUF,KROC,KCAK,KDAY,KBDL,KPVD,KALB,KSYR,KGRR,KFWA,KSBN,KCID,KSPI,KDSM,KMCI,KICT,KTUL,KOKC,KDAL,KHOU,KSAT,KELP,KTUS,KABQ,KCOS,KSLC,KSMF,KSAC,KSFO,KOAK,KSJC,KRNO,KLAS,KBOI,KPDX,KSEA,KGEG,KPSC,KBIL,KHLN,KFCA,KGTF,KBZN,KJAC,KIDA,KBOI,KSLC,KPHX,KLAS,KLAX,KSNA,KSAN,KSFO,KSMF,KRDD,KPDT,KPDX,KSEA"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Too many station IDs requested. Maximum allowed is 50."
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API behavior with a very large bounding box area",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "-90,-180,90,180"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Bounding box area too large. Maximum allowed area is 10 degrees by 10 degrees."
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API behavior with empty ids parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": ""
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Missing required parameter: 'ids' cannot be empty when provided"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API behavior with empty bbox parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": ""
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid bbox format: must be 'minLat,minLon,maxLat,maxLon'"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test API behavior when both ids and bbox parameters are provided",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "bbox": "40,-90,45,-85"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "receiptTime": "2023-12-20T12:00:00Z",
+        "obsTime": 1703073600,
+        "reportTime": "2023-12-20T12:00:00Z",
+        "rawOb": "KMCI 201200Z 18010G15KT 10SM FEW030 15/10 A2992 RMK AO2"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test API behavior with a very large hours parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "hours": "1000"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Hours parameter exceeds maximum allowed value of 72"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test retrieving METAR data with Accept header for XML",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/xml"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<response>\n  <data>\n    <METAR>\n      <icaoId>KMCI</icaoId>\n      <receiptTime>2023-12-20T12:00:00Z</receiptTime>\n      <obsTime>1703073600</obsTime>\n      <reportTime>2023-12-20T12:00:00Z</reportTime>\n      <temp>15.0</temp>\n      <dewp>10.0</dewp>\n      <rawOb>KMCI 201200Z 18010G15KT 10SM FEW030 15/10 A2992 RMK AO2</rawOb>\n    </METAR>\n  </data>\n</response>",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test API behavior with mismatched Accept and format parameters",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/xml"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "receiptTime": "2023-12-20T12:00:00Z",
+        "obsTime": 1703073600,
+        "reportTime": "2023-12-20T12:00:00Z",
+        "temp": 15.0,
+        "dewp": 10.0,
+        "rawOb": "KMCI 201200Z 18010G15KT 10SM FEW030 15/10 A2992 RMK AO2"
+      }
+    ],
+    "expected_status_code": 200
+  }
+]

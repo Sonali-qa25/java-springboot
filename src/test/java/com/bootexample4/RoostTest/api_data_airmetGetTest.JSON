@@ -1,0 +1,614 @@
+[
+  {
+    "description": "Test request with default format parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "data": [
+        {
+          "id": "AIRMET-001",
+          "type": "AIRMET",
+          "hazard": "turb",
+          "level": 12000,
+          "validTime": "2023-12-20T00:00:00Z"
+        }
+      ]
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with GeoJSON format parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "geojson"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/geo+json"
+    },
+    "response_body": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [
+              [
+                [-122.4, 37.8],
+                [-122.5, 37.7],
+                [-122.3, 37.6],
+                [-122.4, 37.8]
+              ]
+            ]
+          },
+          "properties": {
+            "id": "AIRMET-001",
+            "hazard": "turb",
+            "level": 12000
+          }
+        }
+      ]
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with IWXXM format parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/xml"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "iwxxm"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><iwxxm:AIRMET xmlns:iwxxm=\"http://icao.int/iwxxm/3.0\"></iwxxm:AIRMET>",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with invalid format parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "xml"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid format parameter. Allowed values: json, geojson, iwxxm"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with turbulence hazard parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "hazard": "turb"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "data": [
+        {
+          "id": "AIRMET-001",
+          "type": "AIRMET",
+          "hazard": "turb",
+          "level": 12000,
+          "validTime": "2023-12-20T00:00:00Z"
+        }
+      ]
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with IFR hazard parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "hazard": "ifr"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "data": [
+        {
+          "id": "AIRMET-002",
+          "type": "AIRMET",
+          "hazard": "ifr",
+          "level": 5000,
+          "validTime": "2023-12-20T00:00:00Z"
+        }
+      ]
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with invalid hazard parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "hazard": "wind"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid hazard parameter. Allowed values: turb, ifr, conv, ice"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with specific flight level parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "level": "9000"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "data": [
+        {
+          "id": "AIRMET-003",
+          "type": "AIRMET",
+          "hazard": "conv",
+          "level": 9000,
+          "validTime": "2023-12-20T00:00:00Z"
+        }
+      ]
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with level parameter as zero (ground level)",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "level": "0"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "data": [
+        {
+          "id": "AIRMET-004",
+          "type": "AIRMET",
+          "hazard": "ifr",
+          "level": 0,
+          "validTime": "2023-12-20T00:00:00Z"
+        }
+      ]
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with level parameter as negative value",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "level": "-1000"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid level parameter. Level must be a non-negative number."
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with level parameter as non-numeric value",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "level": "high"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid level parameter. Level must be a number."
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with date parameter in string format",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "date": "20231220_0000"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "data": [
+        {
+          "id": "AIRMET-005",
+          "type": "AIRMET",
+          "hazard": "ice",
+          "level": 15000,
+          "validTime": "2023-12-20T00:00:00Z"
+        }
+      ]
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with date parameter in ISO format",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "date": "2023-12-20T00:00:00Z"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "data": [
+        {
+          "id": "AIRMET-005",
+          "type": "AIRMET",
+          "hazard": "ice",
+          "level": 15000,
+          "validTime": "2023-12-20T00:00:00Z"
+        }
+      ]
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with invalid date format",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "date": "12/20/2023"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid date format. Expected formats: ISO 8601 (2023-12-20T00:00:00Z) or YYYYMMDD_HHMM (20231220_0000)"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with multiple filter parameters",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json",
+      "hazard": "ice",
+      "level": "12000",
+      "date": "2023-12-20T00:00:00Z"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "data": [
+        {
+          "id": "AIRMET-006",
+          "type": "AIRMET",
+          "hazard": "ice",
+          "level": 12000,
+          "validTime": "2023-12-20T00:00:00Z"
+        }
+      ]
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with empty hazard value",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "hazard": ""
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid hazard parameter. Allowed values: turb, ifr, conv, ice"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with duplicate hazard parameters",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "hazard": ["ice", "turb"]
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Multiple values for parameter 'hazard' are not supported"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with excessively high flight level",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "level": "100000"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "data": []
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with future date parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "date": "2099-12-31T00:00:00Z"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "data": []
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with Accept header for JSON",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "data": [
+        {
+          "id": "AIRMET-001",
+          "type": "AIRMET",
+          "hazard": "turb",
+          "level": 12000,
+          "validTime": "2023-12-20T00:00:00Z"
+        }
+      ]
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with Accept header for XML",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/xml"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><data><airmet><id>AIRMET-001</id><type>AIRMET</type><hazard>turb</hazard><level>12000</level><validTime>2023-12-20T00:00:00Z</validTime></airmet></data>",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with unsupported Accept header",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/pdf"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "data": [
+        {
+          "id": "AIRMET-001",
+          "type": "AIRMET",
+          "hazard": "turb",
+          "level": 12000,
+          "validTime": "2023-12-20T00:00:00Z"
+        }
+      ]
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with conflicting format specifications (query param vs Accept header)",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/xml"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "data": [
+        {
+          "id": "AIRMET-001",
+          "type": "AIRMET",
+          "hazard": "turb",
+          "level": 12000,
+          "validTime": "2023-12-20T00:00:00Z"
+        }
+      ]
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with missing format parameter (using default)",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "data": [
+        {
+          "id": "AIRMET-001",
+          "type": "AIRMET",
+          "hazard": "turb",
+          "level": 12000,
+          "validTime": "2023-12-20T00:00:00Z"
+        }
+      ]
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with all parameters set to their maximum values",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "geojson",
+      "hazard": "conv",
+      "level": "60000",
+      "date": "2023-12-31T23:59:59Z"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/geo+json"
+    },
+    "response_body": {
+      "type": "FeatureCollection",
+      "features": []
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with malformed query string",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format=json&hazard": "ice"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Malformed query parameters"
+    },
+    "expected_status_code": 400
+  }
+]

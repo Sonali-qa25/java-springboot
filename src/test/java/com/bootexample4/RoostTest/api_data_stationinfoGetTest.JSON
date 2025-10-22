@@ -1,0 +1,469 @@
+[
+  {
+    "description": "Get station info with valid ICAO ID",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "iataId": "MCI",
+        "faaId": "MCI",
+        "site": "Kansas City International Airport",
+        "lat": 39.2976,
+        "lon": -94.7139,
+        "elev": 1026,
+        "state": "MO",
+        "country": "US",
+        "priority": 1,
+        "siteType": ["Airport"]
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Get station info with multiple ICAO IDs",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI,KORD,KBOS"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "iataId": "MCI",
+        "faaId": "MCI",
+        "site": "Kansas City International Airport",
+        "lat": 39.2976,
+        "lon": -94.7139,
+        "elev": 1026,
+        "state": "MO",
+        "country": "US",
+        "priority": 1,
+        "siteType": ["Airport"]
+      },
+      {
+        "icaoId": "KORD",
+        "iataId": "ORD",
+        "faaId": "ORD",
+        "site": "Chicago O'Hare International Airport",
+        "lat": 41.9786,
+        "lon": -87.9048,
+        "elev": 672,
+        "state": "IL",
+        "country": "US",
+        "priority": 1,
+        "siteType": ["Airport"]
+      },
+      {
+        "icaoId": "KBOS",
+        "iataId": "BOS",
+        "faaId": "BOS",
+        "site": "Boston Logan International Airport",
+        "lat": 42.3643,
+        "lon": -71.0052,
+        "elev": 19,
+        "state": "MA",
+        "country": "US",
+        "priority": 1,
+        "siteType": ["Airport"]
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Get station info with state filter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "@WA"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KSEA",
+        "iataId": "SEA",
+        "faaId": "SEA",
+        "site": "Seattle-Tacoma International Airport",
+        "lat": 47.4499,
+        "lon": -122.3117,
+        "elev": 433,
+        "state": "WA",
+        "country": "US",
+        "priority": 1,
+        "siteType": ["Airport"]
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Get station info with bounding box filter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KORD",
+        "iataId": "ORD",
+        "faaId": "ORD",
+        "site": "Chicago O'Hare International Airport",
+        "lat": 41.9786,
+        "lon": -87.9048,
+        "elev": 672,
+        "state": "IL",
+        "country": "US",
+        "priority": 1,
+        "siteType": ["Airport"]
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Get station info with JSON format specified",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "iataId": "MCI",
+        "faaId": "MCI",
+        "site": "Kansas City International Airport",
+        "lat": 39.2976,
+        "lon": -94.7139,
+        "elev": 1026,
+        "state": "MO",
+        "country": "US",
+        "priority": 1,
+        "siteType": ["Airport"]
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Get station info with GeoJSON format specified",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "format": "geojson"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [-94.7139, 39.2976]
+          },
+          "properties": {
+            "icaoId": "KMCI",
+            "iataId": "MCI",
+            "faaId": "MCI",
+            "site": "Kansas City International Airport",
+            "elev": 1026,
+            "state": "MO",
+            "country": "US",
+            "priority": 1,
+            "siteType": ["Airport"]
+          }
+        }
+      ]
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Get station info with XML format specified",
+    "request_header": {
+      "Accept": "application/xml"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KMCI",
+      "format": "xml"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<stations>\n  <station>\n    <icaoId>KMCI</icaoId>\n    <iataId>MCI</iataId>\n    <faaId>MCI</faaId>\n    <site>Kansas City International Airport</site>\n    <lat>39.2976</lat>\n    <lon>-94.7139</lon>\n    <elev>1026</elev>\n    <state>MO</state>\n    <country>US</country>\n    <priority>1</priority>\n    <siteType>\n      <type>Airport</type>\n    </siteType>\n  </station>\n</stations>",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Get station info with both IDs and bbox specified",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "KORD",
+      "bbox": "40,-90,45,-85"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KORD",
+        "iataId": "ORD",
+        "faaId": "ORD",
+        "site": "Chicago O'Hare International Airport",
+        "lat": 41.9786,
+        "lon": -87.9048,
+        "elev": 672,
+        "state": "IL",
+        "country": "US",
+        "priority": 1,
+        "siteType": ["Airport"]
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Get station info without any parameters",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "KMCI MCI MCI Kansas City International Airport 39.2976 -94.7139 1026 MO US 1 Airport\nKORD ORD ORD Chicago O'Hare International Airport 41.9786 -87.9048 672 IL US 1 Airport",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Get station info with invalid ICAO ID",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "ZZZZZ"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Get station info with invalid format value",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "invalid"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid format parameter. Allowed values are: raw, json, geojson, xml"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Get station info with malformed bbox parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid bbox parameter. Format should be: min_lat,min_lon,max_lat,max_lon"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Get station info with invalid bbox values (out of range)",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "200,-300,210,-290"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid bbox values. Latitude must be between -90 and 90, longitude between -180 and 180"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Get station info with empty ids parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": ""
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "KMCI MCI MCI Kansas City International Airport 39.2976 -94.7139 1026 MO US 1 Airport\nKORD ORD ORD Chicago O'Hare International Airport 41.9786 -87.9048 672 IL US 1 Airport",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Get station info with malformed state filter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "WA"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Get station info with invalid state syntax",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "@Washington"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid state filter. Format should be @XX where XX is a two-letter state code"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Get station info with comma as decimal separator in bbox",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,5,-90,45,-85"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid bbox parameter. Format should be: min_lat,min_lon,max_lat,max_lon"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Get station info with case-insensitive format parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "JSON"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "icaoId": "KMCI",
+        "iataId": "MCI",
+        "faaId": "MCI",
+        "site": "Kansas City International Airport",
+        "lat": 39.2976,
+        "lon": -94.7139,
+        "elev": 1026,
+        "state": "MO",
+        "country": "US",
+        "priority": 1,
+        "siteType": ["Airport"]
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Get station info with non-existent state",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "@ZZ"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [],
+    "expected_status_code": 200
+  }
+]

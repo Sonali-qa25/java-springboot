@@ -1,0 +1,574 @@
+[
+  {
+    "description": "Test valid request with a single fix ID",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "BARBQ"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "id": "BARBQ",
+        "type": "VOR",
+        "lat": 41.8781,
+        "lon": -87.6298
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test valid request with a bounding box parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "id": "BARBQ",
+        "type": "VOR",
+        "lat": 41.8781,
+        "lon": -87.6298
+      },
+      {
+        "id": "RADAR",
+        "type": "NDB",
+        "lat": 42.1234,
+        "lon": -88.5678
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test valid request with format=json parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "id": "BARBQ",
+        "type": "VOR",
+        "lat": 41.8781,
+        "lon": -87.6298
+      },
+      {
+        "id": "RADAR",
+        "type": "NDB",
+        "lat": 42.1234,
+        "lon": -88.5678
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test valid request with format=geojson parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "geojson"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [-87.6298, 41.8781]
+          },
+          "properties": {
+            "id": "BARBQ",
+            "type": "VOR"
+          }
+        }
+      ]
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test valid request with all parameters specified",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "BARBQ",
+      "bbox": "40,-90,45,-85",
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "id": "BARBQ",
+        "type": "VOR",
+        "lat": 41.8781,
+        "lon": -87.6298
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request without any parameters (default values)",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": [
+      {
+        "id": "BARBQ",
+        "type": "VOR",
+        "lat": 41.8781,
+        "lon": -87.6298
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with invalid format parameter value",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "xml"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid format parameter. Allowed values are: raw, json, geojson"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with malformed bounding box parameter (missing value)",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid bbox format. Expected format: lat1,lon1,lat2,lon2"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with invalid bounding box values (latitude > 90)",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "91,-180,92,-170"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid latitude/longitude values. Latitude must be between -90 and 90, longitude between -180 and 180"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with non-existent fix ID",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "NONEX"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with multiple fix IDs",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "BARBQ,RADAR"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "id": "BARBQ",
+        "type": "VOR",
+        "lat": 41.8781,
+        "lon": -87.6298
+      },
+      {
+        "id": "RADAR",
+        "type": "NDB",
+        "lat": 42.1234,
+        "lon": -88.5678
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with empty ID parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": ""
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "id": "BARBQ",
+        "type": "VOR",
+        "lat": 41.8781,
+        "lon": -87.6298
+      },
+      {
+        "id": "RADAR",
+        "type": "NDB",
+        "lat": 42.1234,
+        "lon": -88.5678
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with empty bounding box parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": ""
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid bbox format. Expected format: lat1,lon1,lat2,lon2"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with extremely large bounding box (entire world)",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "-90,-180,90,180"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "id": "BARBQ",
+        "type": "VOR",
+        "lat": 41.8781,
+        "lon": -87.6298
+      },
+      {
+        "id": "RADAR",
+        "type": "NDB",
+        "lat": 42.1234,
+        "lon": -88.5678
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with invalid fix ID format",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "B@RBQ"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid fix ID format. IDs should only contain alphanumeric characters."
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with zero-area bounding box",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,40,-90"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with inverted bounding box coordinates",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "45,-85,40,-90"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid bbox format. lat1 must be less than lat2, lon1 must be less than lon2"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with case-insensitive fix ID",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "barbq"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "id": "BARBQ",
+        "type": "VOR",
+        "lat": 41.8781,
+        "lon": -87.6298
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with ID and bbox that don't match (no results)",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "BARBQ",
+      "bbox": "10,10,20,20"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with non-numeric values in bbox",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "forty,-90,45,-85"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid bbox format. Values must be numeric."
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with combined format=raw and ids parameters",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "raw",
+      "ids": "BARBQ"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "BARBQ,VOR,41.8781,-87.6298",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with longitude out of range",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-190,45,-85"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid latitude/longitude values. Latitude must be between -90 and 90, longitude between -180 and 180"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with excessive number of IDs",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "ID1,ID2,ID3,ID4,ID5,ID6,ID7,ID8,ID9,ID10,ID11,ID12,ID13,ID14,ID15,ID16,ID17,ID18,ID19,ID20,ID21,ID22,ID23,ID24,ID25"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Too many IDs requested. Maximum allowed is 20."
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with very precise bounding box",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "41.8780,-87.6299,41.8782,-87.6297"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "id": "BARBQ",
+        "type": "VOR",
+        "lat": 41.8781,
+        "lon": -87.6298
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with multiple format parameters (should use last one)",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": ["json", "geojson"]
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Multiple format parameters provided. Only one is allowed."
+    },
+    "expected_status_code": 400
+  }
+]

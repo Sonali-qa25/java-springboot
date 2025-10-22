@@ -1,0 +1,276 @@
+[
+  {
+    "description": "Test default request with no parameters",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "obstacle_data": {}
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with valid bbox parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "obstacle_data": {}
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with valid format=json parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "obstacle_data": {}
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with valid format=geojson parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "geojson"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "type": "FeatureCollection",
+      "features": []
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with valid format=raw parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "raw"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": {},
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with both valid bbox and format parameters",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85",
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "obstacle_data": {}
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with invalid format parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "xml"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid format parameter. Allowed values: raw, json, geojson"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with malformed bbox parameter (missing value)",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid bbox format. Expected format: min_lat,min_lon,max_lat,max_lon"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with invalid bbox values (out of range)",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "200,-900,450,-850"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid bbox values. Latitude must be between -90 and 90, longitude must be between -180 and 180"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with empty bbox parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": ""
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Empty bbox parameter"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with non-numeric bbox values",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "abc,def,ghi,jkl"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid bbox values. All coordinates must be numeric"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with excessively large bbox",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "-90,-180,90,180"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "obstacle_data": {}
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with reversed bbox coordinates",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "45,-85,40,-90"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid bbox values. min_lat must be less than max_lat and min_lon must be less than max_lon"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with uppercase format parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "JSON"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "obstacle_data": {}
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with duplicate format parameters",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": ["json", "geojson"]
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "obstacle_data": {}
+    },
+    "expected_status_code": 200
+  }
+]

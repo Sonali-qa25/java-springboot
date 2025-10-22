@@ -1,0 +1,412 @@
+[
+  {
+    "description": "Test basic request without parameters returns navigational aid data",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "id": "MCI",
+        "type": "VOR",
+        "name": "Kansas City",
+        "state": "MO",
+        "country": "USA",
+        "lat": 39.123,
+        "lon": -94.567,
+        "elev": 1024,
+        "freq": 115.5,
+        "mag_dec": "3E"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with specific ID returns matching navaid",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "MCI"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "id": "MCI",
+        "type": "VOR",
+        "name": "Kansas City",
+        "state": "MO",
+        "country": "USA",
+        "lat": 39.123,
+        "lon": -94.567,
+        "elev": 1024,
+        "freq": 115.5,
+        "mag_dec": "3E"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with multiple IDs returns correct data for all IDs",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "MCI,ORD"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "id": "MCI",
+        "type": "VOR",
+        "name": "Kansas City",
+        "state": "MO",
+        "country": "USA",
+        "lat": 39.123,
+        "lon": -94.567,
+        "elev": 1024,
+        "freq": 115.5,
+        "mag_dec": "3E"
+      },
+      {
+        "id": "ORD",
+        "type": "VOR",
+        "name": "Chicago O'Hare",
+        "state": "IL",
+        "country": "USA",
+        "lat": 41.978,
+        "lon": -87.904,
+        "elev": 672,
+        "freq": 113.9,
+        "mag_dec": "2W"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with non-existent ID returns empty array",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "NONEXISTENT"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with bounding box returns navaids within the specified geographic bounds",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "id": "ORD",
+        "type": "VOR",
+        "name": "Chicago O'Hare",
+        "state": "IL",
+        "country": "USA",
+        "lat": 41.978,
+        "lon": -87.904,
+        "elev": 672,
+        "freq": 113.9,
+        "mag_dec": "2W"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with JSON format returns correctly formatted JSON response",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "id": "MCI",
+        "type": "VOR",
+        "name": "Kansas City",
+        "state": "MO",
+        "country": "USA",
+        "lat": 39.123,
+        "lon": -94.567,
+        "elev": 1024,
+        "freq": 115.5,
+        "mag_dec": "3E"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with GeoJSON format returns correctly formatted GeoJSON response",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "geojson"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [-94.567, 39.123]
+          },
+          "properties": {
+            "id": "MCI",
+            "type": "VOR",
+            "name": "Kansas City",
+            "state": "MO",
+            "country": "USA",
+            "elev": 1024,
+            "freq": 115.5,
+            "mag_dec": "3E"
+          }
+        }
+      ]
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test combining ID filter and format specification",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "ids": "MCI",
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "id": "MCI",
+        "type": "VOR",
+        "name": "Kansas City",
+        "state": "MO",
+        "country": "USA",
+        "lat": 39.123,
+        "lon": -94.567,
+        "elev": 1024,
+        "freq": 115.5,
+        "mag_dec": "3E"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test combining bounding box and GeoJSON format",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,45,-85",
+      "format": "geojson"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "geometry": {
+            "type": "Point",
+            "coordinates": [-87.904, 41.978]
+          },
+          "properties": {
+            "id": "ORD",
+            "type": "VOR",
+            "name": "Chicago O'Hare",
+            "state": "IL",
+            "country": "USA",
+            "elev": 672,
+            "freq": 113.9,
+            "mag_dec": "2W"
+          }
+        }
+      ]
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with invalid format parameter returns appropriate error",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "xml"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid format parameter. Must be one of: raw, json, geojson"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with malformed bounding box parameter returns appropriate error",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,-90,invalid"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid bounding box format. Expected 'min_lat,min_lon,max_lat,max_lon'"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with invalid coordinate values in bounding box returns appropriate error",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "999,-999,1000,-1000"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid coordinate values in bounding box. Latitude must be between -90 and 90, longitude between -180 and 180"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with empty bounding box parameter returns appropriate error",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": ""
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Empty bounding box parameter"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test request with bounding box that crosses the antimeridian",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "bbox": "40,170,50,-170"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "id": "PHNL",
+        "type": "VOR",
+        "name": "Honolulu",
+        "state": "HI",
+        "country": "USA",
+        "lat": 45.123,
+        "lon": 175.567,
+        "elev": 100,
+        "freq": 117.5,
+        "mag_dec": "10E"
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test request with raw format (default) returns correct data",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "raw"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "id": "MCI",
+        "type": "VOR",
+        "name": "Kansas City",
+        "state": "MO",
+        "country": "USA",
+        "lat": 39.123,
+        "lon": -94.567,
+        "elev": 1024,
+        "freq": 115.5,
+        "mag_dec": "3E"
+      }
+    ],
+    "expected_status_code": 200
+  }
+]

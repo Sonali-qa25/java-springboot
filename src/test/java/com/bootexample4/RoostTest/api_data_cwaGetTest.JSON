@@ -1,0 +1,481 @@
+[
+  {
+    "description": "Test retrieving Center Weather Advisories with no parameters specified",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Raw text containing Center Weather Advisories",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving Center Weather Advisories with a valid hazard parameter (thunderstorm)",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "hazard": "ts"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Raw text containing thunderstorm advisories",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving Center Weather Advisories with an invalid hazard parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "hazard": "invalid"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid hazard parameter: must be one of [ts, turb, ice, ifr, pcpn, unk]"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test retrieving Center Weather Advisories in JSON format",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "cwsu": "ZDC",
+        "name": "WASHINGTON",
+        "receiptTime": "2023-12-20T12:00:00Z",
+        "validTimeFrom": 1703059200,
+        "validTimeTo": 1703080800,
+        "hazard": "ts",
+        "seriesId": 1,
+        "qualifier": "moderate",
+        "base": 10000,
+        "top": 30000,
+        "geom": "AREA",
+        "coords": [{"lat": 39.5, "lon": -77.2}],
+        "rawText": "ZDC CWA 122023 VALID UNTIL 122359\nTHUNDERSTORMS MODERATE..."
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving Center Weather Advisories in GeoJSON format",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "geojson"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/geo+json"
+    },
+    "response_body": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {
+            "cwsu": "ZDC",
+            "name": "WASHINGTON",
+            "receiptTime": "2023-12-20T12:00:00Z",
+            "validTimeFrom": 1703059200,
+            "validTimeTo": 1703080800,
+            "hazard": "ts",
+            "seriesId": 1,
+            "qualifier": "moderate",
+            "base": 10000,
+            "top": 30000,
+            "rawText": "ZDC CWA 122023 VALID UNTIL 122359\nTHUNDERSTORMS MODERATE..."
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[[-77.2, 39.5], [-77.3, 39.6], [-77.1, 39.6], [-77.2, 39.5]]]
+          }
+        }
+      ]
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving Center Weather Advisories with an invalid format parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "xml"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid format parameter: must be one of [raw, json, geojson]"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test retrieving Center Weather Advisories with a valid date string",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "date": "20231220_0000"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Raw text containing Center Weather Advisories from December 20, 2023",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving Center Weather Advisories with a valid ISO 8601 date",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "date": "2023-12-20T00:00:00Z"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Raw text containing Center Weather Advisories from December 20, 2023",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving Center Weather Advisories with an invalid date format",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "date": "12/20/2023"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid date format: must be ISO 8601 (yyyy-MM-ddTHH:mm:ssZ) or yyyyMMdd_HHmm"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test retrieving Center Weather Advisories with multiple valid parameters",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "hazard": "ice",
+      "format": "json",
+      "date": "2023-12-20T00:00:00Z"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "cwsu": "ZOB",
+        "name": "CLEVELAND",
+        "receiptTime": "2023-12-20T01:30:00Z",
+        "validTimeFrom": 1703036400,
+        "validTimeTo": 1703066100,
+        "hazard": "ice",
+        "seriesId": 3,
+        "qualifier": "severe",
+        "base": 5000,
+        "top": 15000,
+        "geom": "AREA",
+        "coords": [{"lat": 41.4, "lon": -81.8}],
+        "rawText": "ZOB CWA 122023 VALID UNTIL 122359\nICING SEVERE..."
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving Center Weather Advisories with empty hazard parameter",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "hazard": ""
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Empty hazard parameter is invalid"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test retrieving Center Weather Advisories with multiple hazard parameters",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "hazard": ["ts", "ice"]
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Multiple values for parameter 'hazard' not supported"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test retrieving Center Weather Advisories with a mix of valid and invalid parameters",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "hazard": "ts",
+      "format": "invalid",
+      "date": "2023-12-20T00:00:00Z"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid format parameter: must be one of [raw, json, geojson]"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test retrieving Center Weather Advisories with a future date",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "date": "2099-12-31T00:00:00Z"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving turbulence hazard advisories",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "hazard": "turb",
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "cwsu": "ZNY",
+        "name": "NEW YORK",
+        "receiptTime": "2023-12-20T03:30:00Z",
+        "validTimeFrom": 1703048100,
+        "validTimeTo": 1703070600,
+        "hazard": "turb",
+        "seriesId": 2,
+        "qualifier": "moderate",
+        "base": 15000,
+        "top": 35000,
+        "geom": "AREA",
+        "coords": [{"lat": 40.7, "lon": -73.8}],
+        "rawText": "ZNY CWA 122023 VALID UNTIL 122359\nTURBULENCE MODERATE..."
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving IFR hazard advisories",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "hazard": "ifr"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "ZDV CWA 122023 VALID UNTIL 122359\nIFR CONDITIONS...",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving precipitation hazard advisories with GeoJSON format",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "hazard": "pcpn",
+      "format": "geojson"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/geo+json"
+    },
+    "response_body": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "properties": {
+            "cwsu": "ZMP",
+            "name": "MINNEAPOLIS",
+            "receiptTime": "2023-12-20T08:45:00Z",
+            "validTimeFrom": 1703059200,
+            "validTimeTo": 1703080800,
+            "hazard": "pcpn",
+            "seriesId": 4,
+            "qualifier": "heavy",
+            "base": 2000,
+            "top": 8000,
+            "rawText": "ZMP CWA 122023 VALID UNTIL 122359\nHEAVY PRECIPITATION..."
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[[-93.2, 44.8], [-93.3, 45.0], [-92.9, 45.0], [-93.2, 44.8]]]
+          }
+        }
+      ]
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving unknown hazard type advisories",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "hazard": "unk",
+      "format": "json"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": [
+      {
+        "cwsu": "ZMA",
+        "name": "MIAMI",
+        "receiptTime": "2023-12-20T14:15:00Z",
+        "validTimeFrom": 1703068500,
+        "validTimeTo": 1703080800,
+        "hazard": "unk",
+        "seriesId": 5,
+        "qualifier": "unknown",
+        "base": 0,
+        "top": 0,
+        "geom": "AREA",
+        "coords": [{"lat": 25.8, "lon": -80.3}],
+        "rawText": "ZMA CWA 122023 VALID UNTIL 122359\nUNKNOWN HAZARD..."
+      }
+    ],
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test retrieving advisories with uppercase parameter values",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "hazard": "TS",
+      "format": "JSON"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid hazard parameter: must be one of [ts, turb, ice, ifr, pcpn, unk]"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test retrieving advisories with an extremely old date",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "*/*"
+    },
+    "request_body": {},
+    "query_params": {
+      "date": "2000-01-01T00:00:00Z"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "",
+    "expected_status_code": 200
+  }
+]

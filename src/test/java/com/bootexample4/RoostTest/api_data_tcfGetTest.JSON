@@ -1,0 +1,385 @@
+[
+  {
+    "description": "Test default format parameter (should return raw format)",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "TCF data in raw text format",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test explicit raw format parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "raw"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "TCF data in raw text format",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test GeoJSON format parameter",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "geojson"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": 1,
+          "properties": {
+            "validTime": "2023-05-15T12:00:00Z",
+            "issueTime": "2023-05-15T06:00:00Z",
+            "coverage": "sparse",
+            "confidence": "high",
+            "tops": 290,
+            "labelpos": [34.5, -98.2]
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[34.0, -98.0], [34.1, -98.1], [34.2, -98.2], [34.0, -98.0]]
+          }
+        }
+      ],
+      "issueTime": "2023-05-15T06:00:00Z"
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test invalid format parameter value",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "xml"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid format parameter. Allowed values are: raw, geojson"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test empty format parameter value",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": ""
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Format parameter cannot be empty"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test case-insensitive format parameter (uppercase)",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "GEOJSON"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": 1,
+          "properties": {
+            "validTime": "2023-05-15T12:00:00Z",
+            "issueTime": "2023-05-15T06:00:00Z",
+            "coverage": "medium",
+            "confidence": "high",
+            "tops": 340,
+            "labelpos": [34.5, -98.2]
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[34.0, -98.0], [34.1, -98.1], [34.2, -98.2], [34.0, -98.0]]
+          }
+        }
+      ],
+      "issueTime": "2023-05-15T06:00:00Z"
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test multiple format parameters (should use first or return error)",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": ["raw", "geojson"]
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Multiple format parameters are not allowed"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test with unexpected additional query parameters",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "geojson",
+      "unexpectedParam": "value"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": 1,
+          "properties": {
+            "validTime": "2023-05-15T12:00:00Z",
+            "issueTime": "2023-05-15T06:00:00Z",
+            "coverage": "sparse",
+            "confidence": "high",
+            "tops": 390,
+            "labelpos": [34.5, -98.2]
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[34.0, -98.0], [34.1, -98.1], [34.2, -98.2], [34.0, -98.0]]
+          }
+        }
+      ],
+      "issueTime": "2023-05-15T06:00:00Z"
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test GeoJSON response with different enum values",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "geojson"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": 1,
+          "properties": {
+            "validTime": "2023-05-15T12:00:00Z",
+            "issueTime": "2023-05-15T06:00:00Z",
+            "coverage": "medium",
+            "confidence": "high",
+            "tops": 400,
+            "labelpos": [35.1, -97.8]
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[35.0, -97.5], [35.1, -97.6], [35.2, -97.7], [35.0, -97.5]]
+          }
+        }
+      ],
+      "issueTime": "2023-05-15T06:00:00Z"
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test empty response for GeoJSON format (edge case)",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "geojson"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "type": "FeatureCollection",
+      "features": [],
+      "issueTime": "2023-05-15T06:00:00Z"
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test with malformed URL path (trailing slash)",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "raw"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Resource not found"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test format parameter with whitespace",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": " raw "
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid format parameter"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Test Accept header override for raw format",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "raw"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "TCF data in raw text format",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test very large GeoJSON response (multiple features)",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "geojson"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "type": "FeatureCollection",
+      "features": [
+        {
+          "type": "Feature",
+          "id": 1,
+          "properties": {
+            "validTime": "2023-05-15T12:00:00Z",
+            "issueTime": "2023-05-15T06:00:00Z",
+            "coverage": "sparse",
+            "confidence": "high",
+            "tops": 290,
+            "labelpos": [34.5, -98.2]
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[34.0, -98.0], [34.1, -98.1], [34.2, -98.2], [34.0, -98.0]]
+          }
+        },
+        {
+          "type": "Feature",
+          "id": 2,
+          "properties": {
+            "validTime": "2023-05-15T12:00:00Z",
+            "issueTime": "2023-05-15T06:00:00Z",
+            "coverage": "medium",
+            "confidence": "high",
+            "tops": 340,
+            "labelpos": [35.5, -99.2]
+          },
+          "geometry": {
+            "type": "Polygon",
+            "coordinates": [[35.0, -99.0], [35.1, -99.1], [35.2, -99.2], [35.0, -99.0]]
+          }
+        }
+      ],
+      "issueTime": "2023-05-15T06:00:00Z"
+    },
+    "expected_status_code": 200
+  },
+  {
+    "description": "Test partially valid format parameter (substring match)",
+    "request_header": {
+      "Content-Type": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "format": "rawdata"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid format parameter. Allowed values are: raw, geojson"
+    },
+    "expected_status_code": 400
+  }
+]

@@ -1,0 +1,285 @@
+[
+  {
+    "description": "Verify valid request returns wind and temperature data with all parameters",
+    "request_header": {
+      "Content-Type": "application/json",
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "us",
+      "level": "low",
+      "fcst": "06"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Wind and temperature data for US region at low level, 6-hour forecast",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Verify request with no parameters returns default data",
+    "request_header": {
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {},
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Default wind and temperature data",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Verify invalid region parameter returns 400 error",
+    "request_header": {
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "invalid",
+      "level": "low",
+      "fcst": "06"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid region parameter. Must be one of: us, bos, mia, chi, dfw, slc, sfo, alaska, hawaii, other_pac"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Verify invalid level parameter returns 400 error",
+    "request_header": {
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "us",
+      "level": "invalid",
+      "fcst": "06"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid level parameter. Must be one of: low, high"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Verify invalid fcst parameter returns 400 error",
+    "request_header": {
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "us",
+      "level": "low",
+      "fcst": "invalid"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid fcst parameter. Must be one of: 06, 12, 24"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Verify Boston region returns appropriate data",
+    "request_header": {
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "bos",
+      "level": "low",
+      "fcst": "06"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Wind and temperature data for Boston region at low level, 6-hour forecast",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Verify high level parameter returns appropriate data",
+    "request_header": {
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "us",
+      "level": "high",
+      "fcst": "06"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Wind and temperature data for US region at high level, 6-hour forecast",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Verify 24-hour forecast parameter returns appropriate data",
+    "request_header": {
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "us",
+      "level": "low",
+      "fcst": "24"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Wind and temperature data for US region at low level, 24-hour forecast",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Verify partial parameters (only region provided) returns appropriate data",
+    "request_header": {
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "us"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Wind and temperature data for US region with default level and forecast",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Verify empty string parameters are rejected",
+    "request_header": {
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "",
+      "level": "",
+      "fcst": ""
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Empty parameter values are not allowed"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Verify case sensitivity of enum values (uppercase)",
+    "request_header": {
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "US",
+      "level": "LOW",
+      "fcst": "06"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Invalid parameter values. Parameters are case-sensitive."
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Verify XML error response format",
+    "request_header": {
+      "Accept": "application/xml"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "invalid",
+      "level": "low",
+      "fcst": "06"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/xml"
+    },
+    "response_body": "<error><status>error</status><message>Invalid region parameter. Must be one of: us, bos, mia, chi, dfw, slc, sfo, alaska, hawaii, other_pac</message></error>",
+    "expected_status_code": 400
+  },
+  {
+    "description": "Verify multiple invalid parameters error message",
+    "request_header": {
+      "Accept": "application/json"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "invalid",
+      "level": "invalid",
+      "fcst": "invalid"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "application/json"
+    },
+    "response_body": {
+      "status": "error",
+      "error": "Multiple invalid parameters: region, level, fcst"
+    },
+    "expected_status_code": 400
+  },
+  {
+    "description": "Verify Alaska region returns appropriate data",
+    "request_header": {
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "alaska",
+      "level": "low",
+      "fcst": "12"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Wind and temperature data for Alaska region at low level, 12-hour forecast",
+    "expected_status_code": 200
+  },
+  {
+    "description": "Verify 12-hour forecast parameter returns appropriate data",
+    "request_header": {
+      "Accept": "text/plain"
+    },
+    "request_body": {},
+    "query_params": {
+      "region": "us",
+      "level": "low",
+      "fcst": "12"
+    },
+    "path_params": {},
+    "response_header": {
+      "Content-Type": "text/plain"
+    },
+    "response_body": "Wind and temperature data for US region at low level, 12-hour forecast",
+    "expected_status_code": 200
+  }
+]
