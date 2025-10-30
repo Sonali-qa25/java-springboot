@@ -1,0 +1,104 @@
+{
+  "scenarios": [
+    {
+      "type": "functional",
+      "title": "Create New Report Successfully",
+      "description": "Verify that a user can create a new report using the 'New Report' button and it appears under the selected category.",
+      "testId": "TC-001",
+      "testDescription": "Test the basic flow of creating a new report under a selected category and verifying its display.",
+      "prerequisites": "User is logged into the system and has access to report functionality.",
+      "stepsToPerform": "1. Navigate to the reports section.\n2. Select a category from the available options.\n3. Click on the 'New Report' button.\n4. Fill in all required fields for the new report.\n5. Save the report.",
+      "expectedResult": "A new report is created and automatically listed under the selected category in both the grid view and left panel."
+    },
+    {
+      "type": "functional",
+      "title": "Verify Report Owner Can Edit Report Name",
+      "description": "Verify that the owner of a report can edit the report name through the edit icon.",
+      "testId": "TC-002",
+      "testDescription": "Test to ensure that the report owner has access to the edit icon and can modify the report name.",
+      "prerequisites": "1. User is logged into the system.\n2. User has already created at least one report and is the owner.",
+      "stepsToPerform": "1. Navigate to the reports section.\n2. Locate a report created by the current user.\n3. Verify that an edit icon is visible next to the report name.\n4. Click on the edit icon.\n5. Change the report name to 'Updated Test Report'.\n6. Save the changes.",
+      "expectedResult": "The report name is successfully changed to 'Updated Test Report' and the changes are reflected in the UI."
+    },
+    {
+      "type": "functional",
+      "title": "Verify Non-Owner Cannot Edit Report Name",
+      "description": "Verify that a user who is not the owner of a report cannot edit the report name.",
+      "testId": "TC-003",
+      "testDescription": "Test to ensure that users who did not create the report cannot see or access the edit icon for the report name.",
+      "prerequisites": "1. Two different user accounts exist in the system.\n2. User A has created and shared a report.\n3. User B is currently logged in and can view the shared report.",
+      "stepsToPerform": "1. Login as User B.\n2. Navigate to the reports section.\n3. Locate the report shared by User A.\n4. Observe if an edit icon is visible next to the report name.",
+      "expectedResult": "The edit icon is not visible or accessible for User B on the report created by User A."
+    },
+    {
+      "type": "functional",
+      "title": "Verify Save Button Appears for Report Owner on Modification",
+      "description": "Verify that when the owner of a report modifies the report, a save button appears to save the changes.",
+      "testId": "TC-004",
+      "testDescription": "Test to ensure that the save button appears for report owners when they make modifications to their reports.",
+      "prerequisites": "1. User is logged into the system.\n2. User has already created at least one report and is the owner.",
+      "stepsToPerform": "1. Navigate to the reports section.\n2. Locate and open a report created by the current user.\n3. Make changes to the report (e.g., modify filters, column selections).\n4. Observe the UI for the presence of a save button.",
+      "expectedResult": "A save button appears in the UI, allowing the owner to save the modifications made to the report."
+    },
+    {
+      "type": "functional",
+      "title": "Verify Save Button Does Not Appear for Non-Owners",
+      "description": "Verify that when a non-owner user modifies a shared report, the save button does not appear.",
+      "testId": "TC-005",
+      "testDescription": "Test to ensure that non-owner users cannot save modifications to reports they didn't create.",
+      "prerequisites": "1. Two different user accounts exist in the system.\n2. User A has created and shared a report.\n3. User B is currently logged in and can view the shared report.",
+      "stepsToPerform": "1. Login as User B.\n2. Navigate to the reports section.\n3. Locate and open the report shared by User A.\n4. Make changes to the report (e.g., modify filters, column selections).\n5. Observe the UI for the presence of a save button.",
+      "expectedResult": "No save button appears in the UI for User B, preventing them from saving modifications to User A's report."
+    },
+    {
+      "type": "functional",
+      "title": "Create New Report with Special Characters in Name",
+      "description": "Verify that a user can create a new report with special characters in the name.",
+      "testId": "TC-006",
+      "testDescription": "Test the creation of a new report using special characters in the report name.",
+      "prerequisites": "User is logged into the system and has access to report functionality.",
+      "stepsToPerform": "1. Navigate to the reports section.\n2. Select a category from the available options.\n3. Click on the 'New Report' button.\n4. Enter a report name containing special characters (e.g., 'Test@Report#2023!').\n5. Fill in all other required fields.\n6. Save the report.",
+      "expectedResult": "The report is created successfully with the special character name and appears under the selected category."
+    },
+    {
+      "type": "functional",
+      "title": "Create New Report with Maximum Name Length",
+      "description": "Verify behavior when creating a report with maximum allowed name length.",
+      "testId": "TC-007",
+      "testDescription": "Test the creation of a new report using a name with the maximum allowed character length.",
+      "prerequisites": "User is logged into the system and has access to report functionality.",
+      "stepsToPerform": "1. Navigate to the reports section.\n2. Select a category from the available options.\n3. Click on the 'New Report' button.\n4. Enter a report name with the maximum allowed length (assuming 255 characters).\n5. Fill in all other required fields.\n6. Save the report.",
+      "expectedResult": "The report is created successfully with the long name and appears under the selected category."
+    },
+    {
+      "type": "functional",
+      "title": "Attempt to Create Report with No Name",
+      "description": "Verify system behavior when attempting to create a report without providing a name.",
+      "testId": "TC-008",
+      "testDescription": "Test to ensure appropriate validation when the user attempts to create a report without entering a name.",
+      "prerequisites": "User is logged into the system and has access to report functionality.",
+      "stepsToPerform": "1. Navigate to the reports section.\n2. Select a category from the available options.\n3. Click on the 'New Report' button.\n4. Leave the report name field empty.\n5. Fill in all other required fields.\n6. Attempt to save the report.",
+      "expectedResult": "The system displays an error message indicating that a report name is required, and prevents creation of the nameless report."
+    },
+    {
+      "type": "functional",
+      "title": "Create New Report with Duplicate Name in Same Category",
+      "description": "Verify system behavior when attempting to create a report with a name that already exists in the same category.",
+      "testId": "TC-009",
+      "testDescription": "Test to ensure appropriate validation when the user attempts to create a report with a duplicate name within the same category.",
+      "prerequisites": "1. User is logged into the system.\n2. At least one report named 'Monthly Summary' exists under the 'Financial' category.",
+      "stepsToPerform": "1. Navigate to the reports section.\n2. Select the 'Financial' category.\n3. Click on the 'New Report' button.\n4. Enter 'Monthly Summary' as the report name (which already exists in this category).\n5. Fill in all other required fields.\n6. Attempt to save the report.",
+      "expectedResult": "The system displays an error message indicating that a report with the same name already exists in this category, and prevents creation of the duplicate report."
+    },
+    {
+      "type": "functional",
+      "title": "Create New Report with Same Name in Different Category",
+      "description": "Verify that a user can create a report with the same name in a different category.",
+      "testId": "TC-010",
+      "testDescription": "Test to ensure that reports with the same name can exist in different categories.",
+      "prerequisites": "1. User is logged into the system.\n2. A report named 'Monthly Summary' exists under the 'Financial' category.",
+      "stepsToPerform": "1. Navigate to the reports section.\n2. Select the 'HR' category (different from 'Financial').\n3. Click on the 'New Report' button.\n4. Enter 'Monthly Summary' as the report name (same as in 'Financial' category).\n5. Fill in all other required fields.\n6. Save the report.",
+      "expectedResult": "The report is created successfully with the same name in the different category, and both reports exist in their respective categories."
+    }
+  ]
+}

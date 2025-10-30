@@ -1,0 +1,10 @@
+Create a new report successfully
+Report owner can edit report name
+Non-owner cannot edit report name
+Save button appears for report owner on modification
+Save button does not appear for non-owners
+Create new report with special characters in name
+Create new report with maximum name length
+Attempt to create report with no name
+Create new report with duplicate name in same category
+Create new report with same name in different category
